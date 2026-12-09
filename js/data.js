@@ -275,12 +275,19 @@
     "weekender": ["img/productos/weekender-1.jpg", "img/productos/weekender-2.jpg"],
     "underseat": ["img/productos/underseat-1.jpg", "img/productos/underseat-2.jpg"],
     "maletin": ["img/productos/maletin-1.jpg", "img/productos/maletin-2.jpg"],
-    "kids": ["img/productos/kids-1.jpg", "img/productos/kids-2.jpg"]
+    "kids": ["img/productos/kids-1.jpg", "img/productos/kids-2.jpg"],
+    "bateria": ["img/productos/bateria-1.jpg"],
+    "cargador": ["img/productos/cargador-1.jpg"],
+    "funda": ["img/productos/funda-1.jpg"],
+    "tag": ["img/productos/tag-1.jpg"],
+    "candado": ["img/productos/candado-1.jpg"],
+    "correa": ["img/productos/correa-1.jpg"],
+    "organizadores": ["img/productos/organizadores-1.jpg"]
   };
 
   /* Color que aparece en la foto principal de cada producto */
   var PHOTO_COLOR = { cabin: "grafito", medium: "azul", large: "negro", lite: "arena", "cabin-limited": "bosque", "pack-viaje": "azul", "pack-familia": "grafito",
-    "mochila-day": "salvia", weekender: "azul", underseat: "arena", maletin: "cuero", kids: "coral" };
+    "mochila-day": "salvia", weekender: "azul", underseat: "arena", maletin: "cuero", kids: "coral", correa: "coral" };
 
   FG.PHOTOS = PHOTOS; FG.PHOTO_COLOR = PHOTO_COLOR;
   FG.COLORS = COLORS; FG.CATS = CATS; FG.PRODUCTS = P; FG.MENU = MENU; FG.COMPETITION = COMPETITION; FG.REVIEWS = REVIEWS; FG.FAQ = FAQ;
