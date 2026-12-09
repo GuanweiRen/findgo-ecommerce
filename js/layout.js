@@ -83,7 +83,7 @@
     }
     var fav = FG.favs.has(p.id);
     return '<article class="card" data-id="' + esc(p.id) + '">' +
-      '<div class="card-art">' + (p.tag ? '<span class="badge">' + esc(p.tag) + '</span>' : "") + FG.productArt(p, col) + dots + '</div>' +
+      '<div class="card-art">' + (p.tag ? '<span class="badge">' + esc(p.tag) + '</span>' : "") + FG.productPic(p, col) + dots + '</div>' +
       '<button class="fav-btn' + (fav ? " on" : "") + '" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? "Quitar de favoritos: " : "Añadir a favoritos: ") + esc(p.name) + '">' + FG.icon("heart") + '</button>' +
       '<div class="card-body"><h3 class="card-title"><a class="card-link" href="' + esc(href) + '">' + esc(FG.lineName(p) + (col ? " · " + FG.colorName(col).toUpperCase() : "")) + '</a></h3>' +
       '<p class="card-desc">' + esc(FG.cardDesc(p)) + '</p>' +
@@ -111,9 +111,9 @@
     var up = FG.upsell(2);
     d.querySelector(".drawer-inner").innerHTML =
       '<div class="drawer-head"><h2 class="drawer-title"><span class="ok-dot">' + FG.icon("check") + '</span> Añadido al carrito</h2><button class="icon-btn" data-close aria-label="Cerrar">' + FG.icon("close") + '</button></div>' +
-      '<div class="added-item"><div class="thumb">' + FG.productArt(x.p, line.color, line.initials, line.font, { k: line.tk, x: line.tx, y: line.ty }) + '</div><div><strong>' + esc(x.p.name) + '</strong><div class="muted small">' + (opts.join(" · ") || "&nbsp;") + '</div><div class="small"><strong>' + x.line.qty + ' × ' + FG.eur(x.unit) + '</strong></div></div></div>' +
+      '<div class="added-item"><div class="thumb">' + FG.productPic(x.p, line.color, line.initials, line.font, { k: line.tk, x: line.tx, y: line.ty }) + '</div><div><strong>' + esc(x.p.name) + '</strong><div class="muted small">' + (opts.join(" · ") || "&nbsp;") + '</div><div class="small"><strong>' + x.line.qty + ' × ' + FG.eur(x.unit) + '</strong></div></div></div>' +
       FG.progress(t) +
-      (up.length ? '<div class="upsell"><h3>Completa tu viaje</h3>' + up.map(function (p) { return '<div class="up-row"><span class="thumb">' + FG.productArt(p) + '</span><span><strong>' + esc(p.name) + '</strong><span class="muted small">' + FG.eur(p.price) + '</span></span><button class="btn btn-sm" data-quick="' + esc(p.id) + '">Añadir</button></div>'; }).join("") + '</div>' : "") +
+      (up.length ? '<div class="upsell"><h3>Completa tu viaje</h3>' + up.map(function (p) { return '<div class="up-row"><span class="thumb">' + FG.productPic(p) + '</span><span><strong>' + esc(p.name) + '</strong><span class="muted small">' + FG.eur(p.price) + '</span></span><button class="btn btn-sm" data-quick="' + esc(p.id) + '">Añadir</button></div>'; }).join("") + '</div>' : "") +
       '<div class="drawer-actions"><a class="btn btn-primary btn-lg" href="checkout.html">Tramitar pedido</a><a class="btn btn-lg" href="carrito.html">Ver carrito (' + FG.cart.count() + ')</a><button class="btn btn-ghost" data-close>Seguir comprando</button></div>';
     FG.openDialog(d);
   };
@@ -124,7 +124,7 @@
       var c = FG.CATS[m.cat];
       return '<li class="nav-item"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" data-cat="' + m.cat + '">' + c.name + '</button><div class="mega"><div class="mega-in container">' +
         m.cols.map(function (col) { return '<div><h3>' + col.t + '</h3><ul>' + col.links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + '</a></li>'; }).join("") + '</ul></div>'; }).join("") +
-        (function () { var f = FG.product(m.feat); return f ? '<a class="mega-feat" href="' + (f.href || "producto.html?id=" + f.id) + '"><div class="fa">' + FG.productArt(f) + '</div><span>' + esc(FG.lineName(f)) + '</span></a>' : ""; })() + '</div></div></li>';
+        (function () { var f = FG.product(m.feat); return f ? '<a class="mega-feat" href="' + (f.href || "producto.html?id=" + f.id) + '"><div class="fa">' + FG.productPic(f) + '</div><span>' + esc(FG.lineName(f)) + '</span></a>' : ""; })() + '</div></div></li>';
     }).join("");
     var navM = FG.MENU.map(function (m) {
       return '<details><summary>' + FG.CATS[m.cat].name + '</summary>' + m.cols.map(function (col) { return '<p class="mn-t">' + col.t + '</p>' + col.links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + '</a>'; }).join(""); }).join("") + '</details>';
@@ -250,7 +250,7 @@
     function doSearch() {
       var t = norm(si.value.trim()); if (!t) { sr.innerHTML = '<li class="muted s-empty">Escribe para buscar en el catálogo.</li>'; return; }
       var all = FG.search(si.value), hits = all.slice(0, 8);
-      sr.innerHTML = hits.length ? hits.map(function (p) { return '<li><a href="' + (p.href || "producto.html?id=" + p.id) + '"><span class="thumb">' + FG.productArt(p) + '</span><span><strong>' + esc(p.name) + '</strong><small class="muted"> ' + esc(FG.CATS[p.cat].name) + '</small></span><span class="mono">' + FG.priceText(p) + '</span></a></li>'; }).join("") + (all.length > hits.length ? '<li class="s-more"><a href="catalogo.html?q=' + encodeURIComponent(si.value.trim()) + '">Ver los ' + all.length + ' resultados</a></li>' : "")
+      sr.innerHTML = hits.length ? hits.map(function (p) { return '<li><a href="' + (p.href || "producto.html?id=" + p.id) + '"><span class="thumb">' + FG.productPic(p) + '</span><span><strong>' + esc(p.name) + '</strong><small class="muted"> ' + esc(FG.CATS[p.cat].name) + '</small></span><span class="mono">' + FG.priceText(p) + '</span></a></li>'; }).join("") + (all.length > hits.length ? '<li class="s-more"><a href="catalogo.html?q=' + encodeURIComponent(si.value.trim()) + '">Ver los ' + all.length + ' resultados</a></li>' : "")
         : '<li class="muted s-empty">Sin resultados para «' + esc(si.value.trim()) + '». Prueba con ' + FG.SEARCH_SUGG.map(function (x) { return '<button type="button" class="link-u" data-sugg="' + esc(x) + '">' + esc(x) + '</button>'; }).join(", ") + ' o <a class="link-u" href="catalogo.html">mira todo el catálogo</a>.</li>';
     }
     document.querySelectorAll("[data-search]").forEach(function (b) { b.addEventListener("click", function () { FG.openDialog(sd); si.focus(); doSearch(); }); });

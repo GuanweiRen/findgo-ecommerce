@@ -310,7 +310,8 @@
     if (p.href) { location.replace(p.href); return; }
     seo(p);
     var qc = qs.get("color");
-    var s = { color: p.colors ? (qc && p.colors.indexOf(qc) > -1 ? qc : p.colors[0]) : null, variant: p.variants ? p.variants[0].n : null, initials: "", font: "clasica", fx: FG.textFx(), qty: 1 };
+    var pc = FG.PHOTO_COLOR && FG.PHOTO_COLOR[p.id];
+    var s = { color: p.colors ? (qc && p.colors.indexOf(qc) > -1 ? qc : pc && p.colors.indexOf(pc) > -1 ? pc : p.colors[0]) : null, variant: p.variants ? p.variants[0].n : null, initials: "", font: "clasica", fx: FG.textFx(), qty: 1 };
     var needIni = !!p.needsInitials;
     function unit() {
       var base = p.price;
@@ -320,7 +321,17 @@
     }
     var hasViews = !!p.followMe || p.id === "lite";
     var views = !hasViews ? [["Frontal", "front"]] : p.id === "lite" ? [["Frontal", "front"], ["App", "app"], ["Tamaños", "size"]] : [["Frontal", "front"], ["Batería", "bat"], ["App", "app"], ["Tamaños", "size"]];
+    var photos = FG.photosFor(p), photo = photos[0];
+    var baseViews = views, frontIx = 0;
+    /* Con el color de la foto, las fotos van primero; con otro color, primero la vista previa en ese color */
+    function buildViews() {
+      var ph = photos.map(function (src, i) { return ["Foto " + (i + 1), "photo:" + i]; });
+      views = !photo ? baseViews : FG.photoMatches(p, s.color) && !s.initials ? ph.concat(baseViews) : baseViews.slice(0, 1).concat(ph, baseViews.slice(1));
+      frontIx = views.map(function (v) { return v[1]; }).indexOf("front");
+    }
     function viewArt(v) {
+      if (v.indexOf("photo:") === 0) { var n = +v.slice(6); return { svg: '<img class="gal-photo" src="' + photos[n] + '" alt="' + esc(p.name) + (n ? ", vista " + (n + 1) : "") + '"' + (n ? ' loading="lazy"' : "") + ' decoding="async" onerror="this.closest(\'.gal-p\').remove()">', cap: "" }; }
+      if (v === "front" && photo) return { svg: FG.productArt(p, s.color, s.initials, s.font, s.fx), cap: p.colors || p.initials ? "Vista previa en " + (s.color ? FG.colorName(s.color).toLowerCase() : "tu color") + (p.initials ? ", con tus iniciales" : "") + "." : "" };
       if (v === "front") return { svg: FG.productArt(p, s.color, s.initials, s.font, s.fx), cap: "" };
       if (v === "bat") return { svg: FG.art("battery", "azul"), cap: "Batería de 98 Wh: se extrae con un clic y viaja contigo en cabina." };
       if (v === "app") return { svg: FG.art("app", "azul"), cap: "Sigue tu maleta en el mapa desde la app, también facturada." };
@@ -359,7 +370,8 @@
     var fb = $('[data-fav="' + p.id + '"]'); function paintFav() { var on = FG.favs.has(p.id); fb.classList.toggle("on", on); fb.setAttribute("aria-pressed", on); fb.querySelector("span").textContent = on ? "En tus favoritos" : "Añadir a favoritos"; } paintFav();
 
     function render() {
-      $("#gal").innerHTML = views.map(function (v, i) { var a = viewArt(v[1]); return '<figure class="gal-p" id="gp' + i + '"><div class="gal-art">' + a.svg + '</div>' + (a.cap ? '<figcaption>' + esc(a.cap) + '</figcaption>' : "") + '</figure>'; }).join("") + (views.length > 1 ? '<span class="gal-count" id="gal-count">1 / ' + views.length + '</span>' : "");
+      buildViews();
+      $("#gal").innerHTML = views.map(function (v, i) { var a = viewArt(v[1]); return '<figure class="gal-p' + (v[1].indexOf("photo:") === 0 ? " gal-p-photo" : "") + '" id="gp' + i + '"><div class="gal-art">' + a.svg + '</div>' + (a.cap ? '<figcaption>' + esc(a.cap) + '</figcaption>' : "") + '</figure>'; }).join("") + (views.length > 1 ? '<span class="gal-count" id="gal-count">1 / ' + views.length + '</span>' : "");
       var u = unit(); $("#price").textContent = FG.eur(u) + (p.monthly ? " / mes" : "");
       $("#mbuy-price").textContent = FG.eur(u * s.qty);
       if (p.colors) { $("#color-name").textContent = FG.colorName(s.color); root.querySelectorAll(".swatch").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.color === s.color); }); }
@@ -370,7 +382,7 @@
     }
     /* Iniciales editables sobre la imagen: arrastrar para mover, tirador o rueda para el tamaño */
     function wireDrag() {
-      var svg = $("#gp0 svg"), t = svg && svg.querySelector(".ini-txt"); if (!t) return;
+      var svg = $("#gp" + frontIx + " svg"), t = svg && svg.querySelector(".ini-txt"); if (!t) return;
       var NS = "http://www.w3.org/2000/svg", z = t.getAttribute("data-zone").split(",").map(Number);
       var box = document.createElementNS(NS, "rect"), hd = document.createElementNS(NS, "circle");
       box.setAttribute("class", "ini-box"); hd.setAttribute("class", "ini-h"); hd.setAttribute("r", "6");

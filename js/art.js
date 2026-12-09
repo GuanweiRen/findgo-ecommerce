@@ -104,4 +104,18 @@
     var c = color || (p.colors && p.colors[0]) || (p.kind === "tag" ? "cuero" : "azul");
     return FG.art(p.kind, c, { scale: p.scale, initials: ini, font: font, fx: fx });
   };
+  /* Fotos reales: FG.PHOTOS (data.js) asocia id de producto -> ruta en img/productos/.
+     Si la foto falta o no carga, se ve la ilustración de siempre. */
+  FG.photosFor = function (p) {
+    var v = p && (p.photo || (FG.PHOTOS && FG.PHOTOS[p.id]));
+    return !v ? [] : typeof v === "string" ? [v] : v;
+  };
+  FG.photoFor = function (p) { return FG.photosFor(p)[0] || ""; };
+  /* La foto solo se usa si muestra el color pedido (o si no se pide ninguno) */
+  FG.photoMatches = function (p, color) { var pc = FG.PHOTO_COLOR && FG.PHOTO_COLOR[p.id]; return !color || !pc || color === pc; };
+  FG.productPic = function (p, color, ini, font, fx) {
+    var src = FG.photoMatches(p, color) && !ini ? FG.photoFor(p) : "", art = FG.productArt(p, color, ini, font, fx);
+    if (!src) return art;
+    return '<span class="pic"><img src="' + src + '" alt="' + FG.esc(p.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nopic\')">' + art + '</span>';
+  };
 })();

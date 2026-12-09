@@ -33,12 +33,12 @@
       var co = FG.checkout.get(), t0 = FG.totals(lines, { code: co.code, shipping: "standard" });
       box.innerHTML = FG.progress(t0) + lines.map(function (x) {
         var l = x.line;
-        return '<div class="cart-line" data-key="' + esc(l.key) + '"><div class="thumb">' + FG.productArt(x.p, l.color, l.initials, l.font, { k: l.tk, x: l.tx, y: l.ty }) + '</div><div><h3><a href="producto.html?id=' + esc(x.p.id) + '" style="color:inherit;text-decoration:none">' + esc(x.p.name) + '</a></h3><div class="muted small">' + esc(lineMeta(l)) + (x.p.monthly ? "Suscripción mensual" : "") + '</div><div class="muted small">' + FG.eur(x.unit) + (x.p.monthly ? "/mes" : " / ud.") + '</div>' +
+        return '<div class="cart-line" data-key="' + esc(l.key) + '"><div class="thumb">' + FG.productPic(x.p, l.color, l.initials, l.font, { k: l.tk, x: l.tx, y: l.ty }) + '</div><div><h3><a href="producto.html?id=' + esc(x.p.id) + '" style="color:inherit;text-decoration:none">' + esc(x.p.name) + '</a></h3><div class="muted small">' + esc(lineMeta(l)) + (x.p.monthly ? "Suscripción mensual" : "") + '</div><div class="muted small">' + FG.eur(x.unit) + (x.p.monthly ? "/mes" : " / ud.") + '</div>' +
           '<div class="cl-tools">' + (x.p.single ? "" : '<div class="qty" role="group" aria-label="Cantidad"><button data-dec aria-label="Menos">' + FG.icon("minus") + '</button><output>' + l.qty + '</output><button data-inc aria-label="Más">' + FG.icon("plus") + '</button></div>') + '<button class="linkish" data-del>Eliminar</button></div>' +
           (x.p.nonReturnable || l.initials ? '<div class="muted small" style="margin-top:4px">Personalizado: sin devolución salvo defecto.</div>' : "") + '</div><div class="cl-price">' + FG.eur(x.total) + '</div></div>';
       }).join("");
       var up = FG.upsell(3);
-      $("#cross").innerHTML = up.length ? '<div class="cross"><h2>Completa tu viaje</h2><div class="cross-grid">' + up.map(function (p) { return '<div class="cross-it"><span class="thumb">' + FG.productArt(p) + '</span><span><strong>' + esc(p.name) + '</strong><span class="muted small">' + FG.eur(p.price) + '</span></span><button class="btn btn-sm" data-add="' + esc(p.id) + '">Añadir</button></div>'; }).join("") + '</div></div>' : "";
+      $("#cross").innerHTML = up.length ? '<div class="cross"><h2>Completa tu viaje</h2><div class="cross-grid">' + up.map(function (p) { return '<div class="cross-it"><span class="thumb">' + FG.productPic(p) + '</span><span><strong>' + esc(p.name) + '</strong><span class="muted small">' + FG.eur(p.price) + '</span></span><button class="btn btn-sm" data-add="' + esc(p.id) + '">Añadir</button></div>'; }).join("") + '</div></div>' : "";
       var t = renderSummary(false), s = $("#summary");
       s.insertAdjacentHTML("beforeend",
         '<button class="promo-toggle" id="promo-toggle" aria-expanded="' + (co.code ? "true" : "false") + '">¿Tienes un código de descuento?</button>' +

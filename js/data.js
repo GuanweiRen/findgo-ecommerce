@@ -261,6 +261,28 @@
   window.FG = window.FG || {};
   FG.BESTSELLERS = BEST;
   FG.FONTS = FONTS;
+  /* Fotos reales por producto (id -> ruta). Si un producto no está aquí, o la foto
+     no carga, se muestra su ilustración. Guarda las fotos en img/productos/. */
+  var PHOTOS = {
+    "cabin": ["img/productos/cabin-1.jpg"],
+    "medium": ["img/productos/medium-1.jpg"],
+    "large": ["img/productos/large-1.jpg"],
+    "lite": ["img/productos/lite-1.jpg"],
+    "cabin-limited": ["img/productos/cabin-limited-1.jpg"],
+    "pack-viaje": ["img/productos/pack-viaje-1.jpg"],
+    "pack-familia": ["img/productos/pack-familia-1.jpg"],
+    "mochila-day": ["img/productos/mochila-day-1.jpg"],
+    "weekender": ["img/productos/weekender-1.jpg"],
+    "underseat": ["img/productos/underseat-1.jpg"],
+    "maletin": ["img/productos/maletin-1.jpg"],
+    "kids": ["img/productos/kids-1.jpg"]
+  };
+
+  /* Color que aparece en la foto principal de cada producto */
+  var PHOTO_COLOR = { cabin: "grafito", medium: "azul", large: "negro", lite: "arena", "cabin-limited": "bosque", "pack-viaje": "azul", "pack-familia": "grafito",
+    "mochila-day": "salvia", weekender: "azul", underseat: "arena", maletin: "cuero", kids: "coral" };
+
+  FG.PHOTOS = PHOTOS; FG.PHOTO_COLOR = PHOTO_COLOR;
   FG.COLORS = COLORS; FG.CATS = CATS; FG.PRODUCTS = P; FG.MENU = MENU; FG.COMPETITION = COMPETITION; FG.REVIEWS = REVIEWS; FG.FAQ = FAQ;
   FG.product = function (id) { return P.filter(function (p) { return p.id === id; })[0]; };
 })();

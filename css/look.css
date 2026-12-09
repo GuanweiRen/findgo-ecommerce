@@ -632,3 +632,15 @@ button.nav-top { background: none; border: 0; margin: 0; font-family: inherit; c
 .p-rev-sum .st { font-size: .95rem; }
 .p-rev-sum a { display: block; color: var(--ink-2); }
 .st .off { opacity: .25; }
+
+/* Fotos reales de producto (con la ilustración como respaldo) */
+.pic { position: absolute; inset: 0; display: block; }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
+.card-art .pic img, .sz-art .pic img, .mega-feat .pic img { inset: 9%; width: 82%; height: 82%; }
+.pic > svg { display: none; }
+.pic.nopic img { display: none; }
+.pic.nopic > svg { display: block; }
+.card .dots, .card .badge { z-index: 2; }
+.card-art:has(.pic:not(.nopic)) .dots { background: rgb(255 255 255 / .82); width: max-content; margin: 0 auto; padding: 5px 9px; border-radius: 999px; }
+.gal-p-photo .gal-art { inset: 0; }
+.gal-photo { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; display: block; mix-blend-mode: multiply; }
