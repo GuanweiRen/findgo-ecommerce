@@ -325,8 +325,10 @@
     var baseViews = views, frontIx = 0;
     /* Con el color de la foto, las fotos van primero; con otro color, primero la vista previa en ese color */
     function buildViews() {
+      var own = FG.colorPhotos(p, s.color);
+      photos = own.length ? own : FG.photosFor(p); photo = photos[0];
       var ph = photos.map(function (src, i) { return ["Foto " + (i + 1), "photo:" + i]; });
-      views = !photo ? baseViews : FG.photoMatches(p, s.color) && !s.initials ? ph.concat(baseViews) : baseViews.slice(0, 1).concat(ph, baseViews.slice(1));
+      views = !photo ? baseViews : own.length && !s.initials ? ph.concat(baseViews) : baseViews.slice(0, 1).concat(ph, baseViews.slice(1));
       frontIx = views.map(function (v) { return v[1]; }).indexOf("front");
     }
     function viewArt(v) {

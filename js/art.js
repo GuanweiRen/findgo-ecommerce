@@ -113,8 +113,14 @@
   FG.photoFor = function (p) { return FG.photosFor(p)[0] || ""; };
   /* La foto solo se usa si muestra el color pedido (o si no se pide ninguno) */
   FG.photoMatches = function (p, color) { var pc = FG.PHOTO_COLOR && FG.PHOTO_COLOR[p.id]; return !color || !pc || color === pc; };
+  /* Fotos en el color pedido: las originales si es su color, las recoloreadas si existen, o ninguna */
+  FG.colorPhotos = function (p, color) {
+    if (FG.photoMatches(p, color)) return FG.photosFor(p);
+    var cp = FG.COLOR_PHOTOS && FG.COLOR_PHOTOS[p.id];
+    return (cp && cp[color]) || [];
+  };
   FG.productPic = function (p, color, ini, font, fx) {
-    var src = FG.photoMatches(p, color) && !ini ? FG.photoFor(p) : "", art = FG.productArt(p, color, ini, font, fx);
+    var src = !ini ? FG.colorPhotos(p, color)[0] || "" : "", art = FG.productArt(p, color, ini, font, fx);
     if (!src) return art;
     return '<span class="pic"><img src="' + src + '" alt="' + FG.esc(p.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nopic\')">' + art + '</span>';
   };
