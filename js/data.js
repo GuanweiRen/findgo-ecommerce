@@ -264,18 +264,18 @@
   /* Fotos reales por producto (id -> ruta). Si un producto no está aquí, o la foto
      no carga, se muestra su ilustración. Guarda las fotos en img/productos/. */
   var PHOTOS = {
-    "cabin": ["img/productos/cabin-1.jpg"],
-    "medium": ["img/productos/medium-1.jpg"],
-    "large": ["img/productos/large-1.jpg"],
-    "lite": ["img/productos/lite-1.jpg"],
-    "cabin-limited": ["img/productos/cabin-limited-1.jpg"],
-    "pack-viaje": ["img/productos/pack-viaje-1.jpg"],
-    "pack-familia": ["img/productos/pack-familia-1.jpg"],
-    "mochila-day": ["img/productos/mochila-day-1.jpg"],
-    "weekender": ["img/productos/weekender-1.jpg"],
-    "underseat": ["img/productos/underseat-1.jpg"],
-    "maletin": ["img/productos/maletin-1.jpg"],
-    "kids": ["img/productos/kids-1.jpg"]
+    "cabin": ["img/productos/cabin-1.jpg", "img/productos/cabin-2.jpg", "img/productos/cabin-3.jpg", "img/productos/cabin-4.jpg"],
+    "medium": ["img/productos/medium-1.jpg", "img/productos/medium-2.jpg"],
+    "large": ["img/productos/large-1.jpg", "img/productos/large-2.jpg"],
+    "lite": ["img/productos/lite-1.jpg", "img/productos/lite-2.jpg"],
+    "cabin-limited": ["img/productos/cabin-limited-1.jpg", "img/productos/cabin-limited-2.jpg"],
+    "pack-viaje": ["img/productos/pack-viaje-1.jpg", "img/productos/pack-viaje-2.jpg"],
+    "pack-familia": ["img/productos/pack-familia-1.jpg", "img/productos/pack-familia-2.jpg"],
+    "mochila-day": ["img/productos/mochila-day-1.jpg", "img/productos/mochila-day-2.jpg"],
+    "weekender": ["img/productos/weekender-1.jpg", "img/productos/weekender-2.jpg"],
+    "underseat": ["img/productos/underseat-1.jpg", "img/productos/underseat-2.jpg"],
+    "maletin": ["img/productos/maletin-1.jpg", "img/productos/maletin-2.jpg"],
+    "kids": ["img/productos/kids-1.jpg", "img/productos/kids-2.jpg"]
   };
 
   /* Color que aparece en la foto principal de cada producto */
