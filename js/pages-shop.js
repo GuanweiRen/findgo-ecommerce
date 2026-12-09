@@ -322,16 +322,19 @@
     var hasViews = !!p.followMe || p.id === "lite";
     var views = !hasViews ? [["Frontal", "front"]] : p.id === "lite" ? [["Frontal", "front"], ["App", "app"], ["Tamaños", "size"]] : [["Frontal", "front"], ["Batería", "bat"], ["App", "app"], ["Tamaños", "size"]];
     var photos = FG.photosFor(p), photo = photos[0];
-    var baseViews = views, frontIx = 0;
+    var baseViews = views, frontIx = 0, ip = null;
     /* Con el color de la foto, las fotos van primero; con otro color, primero la vista previa en ese color */
     function buildViews() {
       var own = FG.colorPhotos(p, s.color);
       photos = own.length ? own : FG.photosFor(p); photo = photos[0];
+      // Con iniciales y foto de ese color, se graban sobre la foto real (y se pueden mover ahí)
+      ip = own.length && s.initials ? FG.iniPhoto(p, s.color, s.initials, s.font, s.fx) : null;
       var ph = photos.map(function (src, i) { return ["Foto " + (i + 1), "photo:" + i]; });
-      views = !photo ? baseViews : own.length && !s.initials ? ph.concat(baseViews) : baseViews.slice(0, 1).concat(ph, baseViews.slice(1));
-      frontIx = views.map(function (v) { return v[1]; }).indexOf("front");
+      views = !photo ? baseViews : ip ? ph.concat(baseViews.filter(function (v) { return v[1] !== "front"; })) : own.length && !s.initials ? ph.concat(baseViews) : baseViews.slice(0, 1).concat(ph, baseViews.slice(1));
+      frontIx = ip ? 0 : views.map(function (v) { return v[1]; }).indexOf("front");
     }
     function viewArt(v) {
+      if (v === "photo:0" && ip) return { svg: '<img class="gal-photo" src="' + ip.src + '" alt="' + esc(p.name) + '" decoding="async">' + ip.svg, cap: "Así quedan tus iniciales en " + FG.colorName(s.color).toLowerCase() + "." };
       if (v.indexOf("photo:") === 0) { var n = +v.slice(6); return { svg: '<img class="gal-photo" src="' + photos[n] + '" alt="' + esc(p.name) + (n ? ", vista " + (n + 1) : "") + '"' + (n ? ' loading="lazy"' : "") + ' decoding="async" onerror="this.closest(\'.gal-p\').remove()">', cap: "" }; }
       if (v === "front" && photo) return { svg: FG.productArt(p, s.color, s.initials, s.font, s.fx), cap: p.colors || p.initials ? "Vista previa en " + (s.color ? FG.colorName(s.color).toLowerCase() : "tu color") + (p.initials ? ", con tus iniciales" : "") + "." : "" };
       if (v === "front") return { svg: FG.productArt(p, s.color, s.initials, s.font, s.fx), cap: "" };

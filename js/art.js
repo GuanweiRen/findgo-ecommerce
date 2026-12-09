@@ -119,9 +119,21 @@
     var cp = FG.COLOR_PHOTOS && FG.COLOR_PHOTOS[p.id];
     return (cp && cp[color]) || [];
   };
+  /* Zona grabable de la foto frontal de cada maleta, en fracciones de la imagen: x, y, ancho, alto (bajo el logo y la cámara) */
+  FG.INI_ZONE = { cabin: [.29, .45, .40, .39], medium: [.26, .42, .43, .40], large: [.26, .42, .44, .41], lite: [.28, .44, .41, .38], "cabin-limited": [.30, .47, .39, .36] };
+  /* Iniciales grabadas sobre la foto real del color elegido: {src, svg} o null si no hay foto de ese color */
+  FG.iniPhoto = function (p, color, ini, font, fx) {
+    var zf = FG.INI_ZONE[p.id], src = zf && ini ? FG.colorPhotos(p, color)[0] : "";
+    if (!src) return null;
+    var F = FG.FONTS[font] || FG.FONTS.clasica, f = FG.textFx(fx), z = zf.map(function (v) { return Math.round(v * 2000) / 10; });
+    var lt = light((FG.COLORS[color] || FG.COLORS.azul).hex), ink = lt ? "28,30,36" : "246,246,244", sh = lt ? "rgba(255,255,255,.55)" : "rgba(0,0,0,.5)";
+    return { src: src, svg: '<svg class="ini-ov" viewBox="0 0 200 200" aria-hidden="true" focusable="false" style="color:rgb(' + ink + ')">' +
+      '<text class="ini-txt" data-zone="' + z.join(",") + '" x="' + (z[0] + z[2] * f.x) + '" y="' + (z[1] + z[3] * f.y) + '" text-anchor="middle" font-family="' + F.f.replace(/"/g, "'") + '" font-weight="' + F.w + '" font-size="' + Math.min(z[2] * 0.2, 18) * F.k * f.k + '" fill="rgba(' + ink + ',.86)" letter-spacing="' + F.ls + '" style="filter:drop-shadow(0 .4px 0 ' + sh + ')">' + FG.esc(ini) + '</text></svg>' };
+  };
   FG.productPic = function (p, color, ini, font, fx) {
-    var src = !ini ? FG.colorPhotos(p, color)[0] || "" : "", art = FG.productArt(p, color, ini, font, fx);
+    var ip = ini ? FG.iniPhoto(p, color, ini, font, fx) : null;
+    var src = ip ? ip.src : !ini ? FG.colorPhotos(p, color)[0] || "" : "", art = FG.productArt(p, color, ini, font, fx);
     if (!src) return art;
-    return '<span class="pic"><img src="' + src + '" alt="' + FG.esc(p.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nopic\')">' + art + '</span>';
+    return '<span class="pic"><img src="' + src + '" alt="' + FG.esc(p.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nopic\')">' + art + (ip ? ip.svg : "") + '</span>';
   };
 })();

@@ -644,3 +644,9 @@ button.nav-top { background: none; border: 0; margin: 0; font-family: inherit; c
 .card-art:has(.pic:not(.nopic)) .dots { background: rgb(255 255 255 / .82); width: max-content; margin: 0 auto; padding: 5px 9px; border-radius: 999px; }
 .gal-p-photo .gal-art { inset: 0; }
 .gal-photo { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; display: block; mix-blend-mode: multiply; }
+/* Iniciales sobre la foto real */
+.pic > svg.ini-ov { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.card-art .pic > svg.ini-ov, .sz-art .pic > svg.ini-ov, .mega-feat .pic > svg.ini-ov { inset: 9%; width: 82%; height: 82%; }
+.pic.nopic > svg.ini-ov { display: none; }
+.gal-art > svg.ini-ov { position: absolute; inset: 4%; width: 92%; height: 92%; overflow: visible; }
+.gal-art .ini-ov .ini-box { stroke: currentColor; stroke-opacity: .7; }
