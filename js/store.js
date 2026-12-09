@@ -139,7 +139,8 @@
     }
     /* Los precios del catálogo llevan el IVA español (21 %). Se quita y se aplica el impuesto del destino. */
     var dest = FG.country(opts.country), vat = dest.vat, gross = net + ship;
-    var base = Math.round(gross / 1.21 * 100) / 100, tax = Math.round(base * vat) / 100, total = Math.round((base + tax) * 100) / 100;
+    // El total se calcula de una vez (sin redondear antes la base), así con el 21 % no aparece un ajuste de céntimos
+    var total = Math.round(gross * (100 + vat) / 121 * 100) / 100, base = Math.round(total / (1 + vat / 100) * 100) / 100, tax = Math.round((total - base) * 100) / 100;
     return { sub: sub, discount: discount, ship: ship, total: total, club: club, vat: vat, taxName: dest.tax || "IVA", tax: tax, base: base, adj: Math.round((total - gross) * 100) / 100 };
   };
 
