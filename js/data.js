@@ -28,6 +28,7 @@
     ["Follow Me", "Te sigue por el aeropuerto con sensores y cámara"],
     ["Batería de movimiento", "98 Wh, extraíble con un clic desde fuera"],
     ["Autonomía de seguimiento", "3 a 4 horas (objetivo de diseño)"],
+    ["Carga rápida", "0 a 80 % en 45 min y completa en 1 h 15 min (USB-C de 100 W)"],
     ["Módulo localizador", "Pila de botón fija, activo durante meses"],
     ["Power bank", "USB-C en cabina con la batería extraída"],
     ["Sin batería", "Las ruedas giran libres (modo manual)"]
@@ -88,9 +89,9 @@
 
     // ACCESORIOS
     { id: "bateria", cat: "accesorios", name: "Batería extra 98 Wh", price: 59, kind: "battery", size: "-", func: "energia", trip: "-",
-      short: "Segunda batería de movimiento, extraíble.", desc: "Batería de repuesto de 98 Wh (por debajo del límite de 100 Wh para cabina). Compatible con toda la gama Follow Me." },
+      short: "Segunda batería de movimiento, extraíble y de carga rápida.", desc: "Batería de repuesto de 98 Wh (por debajo del límite de 100 Wh para cabina). Con carga rápida USB-C de 100 W: del 0 al 80 % en 45 minutos y completa en 1 h 15 min. Compatible con toda la gama Follow Me." },
     { id: "cargador", cat: "accesorios", name: "Cargador USB-C", price: 35, kind: "charger", size: "-", func: "energia", trip: "-",
-      short: "Carga rápida para la batería.", desc: "Cargador USB-C de carga rápida para la batería de movimiento." },
+      short: "Carga rápida de 100 W para la batería.", desc: "Cargador USB-C Power Delivery de 100 W: carga la batería de movimiento del 0 al 80 % en 45 minutos y por completo en 1 h 15 min. También sirve para el móvil o el portátil." },
     { id: "funda", cat: "accesorios", name: "Funda protectora", price: 29, kind: "cover", size: "-", func: "funda", trip: "-",
       short: "Funda transparente por tallas (29 a 39 €).", variants: [{ n: "Cabin", price: 29 }, { n: "Medium", price: 34 }, { n: "Large", price: 39 }],
       desc: "Funda resistente al rozamiento y a la lluvia. Elige la talla de tu maleta." },
@@ -161,8 +162,8 @@
   ];
 
   var COMPETITION = [
-    ["Maletas que te siguen", "ForwardX (Ovis), Airwheel (SR5)", "600 a 900 €", "Caras, pesadas, casi sin personalización", "Te sigue igual desde 349 € (Cabin), con iniciales, colores y funda a tu gusto"],
-    ["Maletas smart con batería", "Away, Samsonite (gamas USB)", "250 a 450 €", "No te siguen ni se localizan solas", "Te sigue y la ves en el mapa, también facturada"],
+    ["Maletas que te siguen", "ForwardX (Ovis), Airwheel (SR5)", "600 a 900 €", "Caras, pesadas, casi sin personalización; su batería tarda unas 2,5 h en cargarse", "Te sigue igual desde 349 € (Cabin), se personaliza y su batería carga al 80 % en 45 min"],
+    ["Maletas smart con batería", "Away, Samsonite (gamas USB)", "250 a 450 €", "No te siguen ni se localizan solas; batería pequeña (unos 37 Wh) y de carga lenta", "Te sigue, la ves en el mapa también facturada y su batería de 98 Wh es de carga rápida"],
     ["Maletas de marca tradicionales", "Samsonite, Rimowa, Delsey", "100 a 1.200 €", "Sin seguimiento ni app", "App con mapa, historial y alertas"],
     ["Localizadores", "Apple AirTag, Samsung SmartTag, Tile", "30 a 40 €", "Solo localizan y hay que acordarse de ponerlos", "Localizador integrado y siempre activo: no tienes que acordarte de nada"]
   ];
@@ -243,7 +244,7 @@
   });
   var FAQ = [
     ["¿Puedo facturar la maleta con batería?", "Sí, pero la batería de movimiento (98 Wh) se saca con un clic desde fuera y viaja contigo en cabina, como exigen las aerolíneas (norma IATA). El módulo localizador lleva una pila de botón fija, permitida en bodega, y sigue activo."],
-    ["¿Cuánto dura el Follow Me?", "El objetivo de diseño es de 3 a 4 horas de seguimiento por carga. La app te avisa al 20 % y recuerda sacar la batería al llegar al aeropuerto."],
+    ["¿Cuánto dura el Follow Me?", "El objetivo de diseño es de 3 a 4 horas de seguimiento por carga. Y se recarga rápido: con un cargador USB-C de 100 W pasa del 0 al 80 % en 45 minutos y se carga entera en 1 h 15 min. La app te avisa al 20 % y recuerda sacar la batería al llegar al aeropuerto."],
     ["¿Qué pasa si se agota la batería?", "Las ruedas giran libres y la maleta funciona como una maleta normal. Puedes llevar una batería extra (59 €)."],
     ["¿Cabe en cabina?", "La FindGo Cabin (55 cm) y la Lite cumplen las medidas habituales, pero las aerolíneas varían: comprueba las condiciones de la tuya antes de volar."],
     ["¿Cómo funciona la devolución?", "Tienes 30 días, la recogida es gratis y el reembolso llega en un máximo de 14 días. Las maletas con iniciales grabadas no se pueden devolver salvo defecto (art. 103 TRLGDCU)."],
