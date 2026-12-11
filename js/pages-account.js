@@ -21,7 +21,7 @@
         :
         '<h2>Inicia sesión</h2><p class="muted">Escribe el correo con el que te registraste.</p><form id="lf" novalidate><div class="field"><label for="l-m">Correo electrónico</label><input id="l-m" type="email" inputmode="email" autocapitalize="none" autocomplete="email" maxlength="120" required><span class="err" id="l-m-err">Introduce un correo válido.</span></div><button class="btn btn-primary btn-block" type="submit">Entrar</button></form><p class="small acc-alt">¿Aún no tienes cuenta? <a href="#registro">Regístrate gratis</a></p>';
       root.innerHTML = '<div class="acc-login"><div class="acc-login-art"><div class="acc-login-ill">' + FG.scenePic(FG.product("cabin"), "coral") + '</div><h2>¡Bienvenido a bordo!</h2><p>Desde tu cuenta sigues tus pedidos, guardas tus favoritos y pagas más rápido la próxima vez.</p></div>' +
-        '<div class="acc-login-form">' + head + form + '</div></div>';
+        '<div class="acc-login-form">' + head + form + '<p class="small acc-alt">¿Compraste sin cuenta? <a href="#pedidos">Sigue como invitado</a> y verás tus pedidos.</p></div></div>';
       var lf = $("#lf"), rgf = $("#rgf");
       if (lf) lf.addEventListener("submit", function (e) {
         e.preventDefault(); var m = $("#l-m"), mail = m.value.trim(), err = $("#l-m-err");
@@ -53,8 +53,15 @@
         '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn btn-sm btn-ghost" href="devoluciones.html?pedido=' + encodeURIComponent(o.id) + '">Solicitar devolución</a></div></article>';
     }
     function draw() {
-      var s = FG.session.get(); if (!s) return login();
-      if (!FG.accounts.find(s.email)) { var pn = (s.name || "").trim().split(/\s+/); FG.accounts.add({ name: pn[0] || "", last: pn.slice(1).join(" "), email: s.email, tel: "" }); }
+      /* Sin sesión: se entra como invitado (pedidos, devoluciones, favoritos y datos de este navegador).
+         Solo se ve el formulario de entrar o registrarse si se pide con #entrar o #registro. */
+      var s = FG.session.get(), guest = !s;
+      if (guest && /^#(entrar|registro)$/.test(location.hash)) return login();
+      if (guest) {  // el nombre y el correo salen de los datos guardados o del último pedido
+        var gp = FG.profile.get(), ga = (FG.orders.get()[0] || {}).address || {};
+        s = { name: ((gp.name || ga.name || "") + " " + (gp.name ? gp.last || "" : ga.last || "")).trim(), email: gp.email || ga.email || "", guest: true };
+      }
+      if (!guest && !FG.accounts.find(s.email)) { var pn = (s.name || "").trim().split(/\s+/); FG.accounts.add({ name: pn[0] || "", last: pn.slice(1).join(" "), email: s.email, tel: "" }); }
       var orders = FG.orders.get(), favs = FG.favs.get().map(FG.product).filter(Boolean), club = FG.club.get(), subs = FG.subs.get();
       var tabs = [["pedidos", "Pedidos (" + orders.length + ")"], ["favoritos", "Favoritos (" + favs.length + ")"], ["suscripciones", "Club y suscripción"], ["datos", "Mis datos"]];
       if (!tabs.some(function (t) { return t[0] === tab; })) tab = "pedidos";
@@ -81,7 +88,7 @@
       var first = (s.name || "").trim().split(/\s+/)[0] || "viajero", h = new Date().getHours(), hi = h < 13 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches";
       var ini = (s.name || "").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase() || "FG";
       var tiles = { pedidos: ["c-blue", orders.length, orders.length === 1 ? "pedido" : "pedidos", "Sigue tus compras"], favoritos: ["c-coral", favs.length, favs.length === 1 ? "favorito" : "favoritos", "Lo que te ha gustado"], suscripciones: ["c-sage", club ? "−10 %" : "Club", subs ? "y Premium activo" : "y suscripción", club ? "Ya eres del club" : "Únete y ahorra"], datos: ["c-sand", "Tus", "datos", "Paga más rápido"] };
-      root.innerHTML = '<section class="acc-hello"><div class="acc-hello-text"><span class="acc-avatar" aria-hidden="true">' + esc(ini) + '</span><div><p class="acc-hi">' + hi + ',</p><h2>¡Hola, ' + esc(first) + '!</h2><p>¿Adónde te lleva tu próximo viaje? Aquí tienes todo lo tuyo a mano.</p><div class="acc-hello-act"><button class="acc-chip" id="logout">Cerrar sesión</button><button class="acc-chip" id="delete-acc">Eliminar cuenta</button></div></div></div><div class="acc-hello-art" aria-hidden="true">' + FG.scenePic(FG.product("cabin"), "coral", ini) + '</div></section>' +
+      root.innerHTML = '<section class="acc-hello"><div class="acc-hello-text"><span class="acc-avatar" aria-hidden="true">' + esc(ini) + '</span><div><p class="acc-hi">' + hi + ',</p><h2>¡Hola, ' + esc(first) + '!</h2><p>' + (guest ? 'Estás como invitado: aquí tienes tus pedidos y todo lo que has hecho en este navegador, sin necesidad de cuenta. Si quieres, crea una para tenerlo a tu nombre.' : '¿Adónde te lleva tu próximo viaje? Aquí tienes todo lo tuyo a mano.') + '</p><div class="acc-hello-act">' + (guest ? '<button class="acc-chip" data-mode="entrar">Iniciar sesión</button><button class="acc-chip" data-mode="registro">Crear cuenta</button>' : '<button class="acc-chip" id="logout">Cerrar sesión</button><button class="acc-chip" id="delete-acc">Eliminar cuenta</button>') + '</div></div></div><div class="acc-hello-art" aria-hidden="true">' + FG.scenePic(FG.product("cabin"), "coral", ini) + '</div></section>' +
         '<div class="acc-tiles" role="tablist" aria-label="Secciones de tu cuenta">' + tabs.map(function (t) { var d = tiles[t[0]]; return '<button class="acc-tile ' + d[0] + '" role="tab" aria-selected="' + (t[0] === tab) + '" data-tab="' + t[0] + '"><span class="acc-tile-n">' + d[1] + '</span><span class="acc-tile-l">' + d[2] + '</span><small>' + d[3] + '</small></button>'; }).join("") + '</div><div class="acc-body ' + tiles[tab][0] + '">' + body + '</div>';
     }
     root.addEventListener("click", function (e) {
@@ -110,9 +117,12 @@
       if (f.elements.pay.value === "paypal" && v("paypalMail")) ok.push(mark(f.elements.paypalMail, emailOk(v("paypalMail"))));
       if (ok.indexOf(false) > -1) { var bad = f.querySelector(".field.bad input"); if (bad) bad.focus(); return; }
       FG.profile.set({ name: v("name"), last: v("last"), email: v("email"), tel: v("tel"), addr: v("addr"), cp: v("cp").toUpperCase(), city: v("city"), country: f.elements.country.value, pay: f.elements.pay.value, bizumTel: v("bizumTel"), paypalMail: v("paypalMail") });
-      var prev = FG.session.get(); if (prev && prev.email.toLowerCase() !== v("email").toLowerCase()) FG.accounts.remove(prev.email);
-      FG.accounts.add({ name: v("name"), last: v("last"), email: v("email"), tel: v("tel") });
-      FG.session.login((v("name") + " " + v("last")).trim(), v("email"));
+      var prev = FG.session.get();
+      if (prev) {  // con sesión, los datos también actualizan la cuenta; como invitado solo se guardan en el navegador
+        if (prev.email.toLowerCase() !== v("email").toLowerCase()) FG.accounts.remove(prev.email);
+        FG.accounts.add({ name: v("name"), last: v("last"), email: v("email"), tel: v("tel") });
+        FG.session.login((v("name") + " " + v("last")).trim(), v("email"));
+      }
       FG.toast("Datos guardados"); draw();
     });
     document.addEventListener("fg:change", function (e) { if (e.detail === "favs") draw(); });
@@ -121,10 +131,10 @@
       var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       b.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
-    window.addEventListener("hashchange", function () { tab = (location.hash || "#pedidos").slice(1); draw(); if (FG.session.get()) goBody(); });
+    window.addEventListener("hashchange", function () { tab = (location.hash || "#pedidos").slice(1); draw(); if (!/^#(entrar|registro)$/.test(location.hash)) goBody(); });
     draw();
     if (FG.read("accDeleted", false)) { FG.write("accDeleted", false); FG.toast("Tu cuenta se ha eliminado"); }
-    if (FG.session.get() && /^#(pedidos|favoritos|suscripciones|datos)$/.test(location.hash)) setTimeout(goBody, 60);
+    if (/^#(pedidos|favoritos|suscripciones|datos)$/.test(location.hash)) setTimeout(goBody, 60);
   }
 
   /* ================= DEVOLUCIONES ================= */
