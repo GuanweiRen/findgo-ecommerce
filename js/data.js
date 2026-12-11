@@ -265,29 +265,42 @@
      no carga, se muestra su ilustración. Guarda las fotos en img/productos/. */
   var PHOTOS = {
     "cabin": ["img/productos/cabin-1.jpg", "img/productos/cabin-2.jpg", "img/productos/cabin-3.jpg", "img/productos/cabin-4.jpg"],
-    "medium": ["img/productos/medium-1.jpg", "img/productos/medium-2.jpg"],
-    "large": ["img/productos/large-1.jpg", "img/productos/large-2.jpg"],
-    "lite": ["img/productos/lite-1.jpg", "img/productos/lite-2.jpg"],
-    "cabin-limited": ["img/productos/cabin-limited-1.jpg", "img/productos/cabin-limited-2.jpg"],
+    "medium": ["img/productos/medium-1.jpg", "img/productos/medium-2.jpg", "img/productos/medium-3.jpg", "img/productos/medium-4.jpg"],
+    "large": ["img/productos/large-1.jpg", "img/productos/large-2.jpg", "img/productos/large-3.jpg", "img/productos/large-4.jpg"],
+    "lite": ["img/productos/lite-1.jpg", "img/productos/lite-2.jpg", "img/productos/lite-3.jpg", "img/productos/lite-4.jpg"],
+    "cabin-limited": ["img/productos/cabin-limited-1.jpg", "img/productos/cabin-limited-2.jpg", "img/productos/cabin-limited-3.jpg", "img/productos/cabin-limited-4.jpg"],
     "pack-viaje": ["img/productos/pack-viaje-1.jpg", "img/productos/pack-viaje-2.jpg"],
     "pack-familia": ["img/productos/pack-familia-1.jpg", "img/productos/pack-familia-2.jpg"],
-    "mochila-day": ["img/productos/mochila-day-1.jpg", "img/productos/mochila-day-2.jpg"],
-    "weekender": ["img/productos/weekender-1.jpg", "img/productos/weekender-2.jpg"],
-    "underseat": ["img/productos/underseat-1.jpg", "img/productos/underseat-2.jpg"],
-    "maletin": ["img/productos/maletin-1.jpg", "img/productos/maletin-2.jpg"],
-    "kids": ["img/productos/kids-1.jpg", "img/productos/kids-2.jpg"],
-    "bateria": ["img/productos/bateria-1.jpg"],
-    "cargador": ["img/productos/cargador-1.jpg"],
-    "funda": ["img/productos/funda-1.jpg"],
-    "tag": ["img/productos/tag-1.jpg"],
-    "candado": ["img/productos/candado-1.jpg"],
-    "correa": ["img/productos/correa-1.jpg"],
-    "organizadores": ["img/productos/organizadores-1.jpg"]
+    "mochila-day": ["img/productos/mochila-day-1.jpg", "img/productos/mochila-day-2.jpg", "img/productos/mochila-day-3.jpg"],
+    "weekender": ["img/productos/weekender-1.jpg", "img/productos/weekender-2.jpg", "img/productos/weekender-3.jpg"],
+    "underseat": ["img/productos/underseat-1.jpg", "img/productos/underseat-2.jpg", "img/productos/underseat-3.jpg"],
+    "maletin": ["img/productos/maletin-1.jpg", "img/productos/maletin-2.jpg", "img/productos/maletin-3.jpg"],
+    "kids": ["img/productos/kids-1.jpg", "img/productos/kids-2.jpg", "img/productos/kids-3.jpg"],
+    "bateria": ["img/productos/bateria-1.jpg", "img/productos/bateria-2.jpg"],
+    "cargador": ["img/productos/cargador-1.jpg", "img/productos/cargador-2.jpg"],
+    "funda": ["img/productos/funda-1.jpg", "img/productos/funda-2.jpg", "img/productos/funda-3.jpg"],
+    "tag": ["img/productos/tag-1.jpg", "img/productos/tag-2.jpg"],
+    "candado": ["img/productos/candado-1.jpg", "img/productos/candado-2.jpg"],
+    "correa": ["img/productos/correa-1.jpg", "img/productos/correa-2.jpg"],
+    "organizadores": ["img/productos/organizadores-1.jpg", "img/productos/organizadores-2.jpg"],
+    "neceser": ["img/productos/neceser-1.jpg"],
+    "laptop": ["img/productos/laptop-1.jpg"],
+    "almohada": ["img/productos/almohada-1.jpg"],
+    "bascula": ["img/productos/bascula-1.jpg"],
+    "adaptador": ["img/productos/adaptador-1.jpg"],
+    "kit-ruedas": ["img/productos/kit-ruedas-1.jpg"],
+    "p-iniciales": ["img/productos/p-iniciales-1.jpg"],
+    "p-asas": ["img/productos/p-asas-1.jpg"],
+    "p-funda-diseno": ["img/productos/p-funda-diseno-1.jpg"],
+    "p-etiqueta": ["img/productos/p-etiqueta-1.jpg"],
+    "premium": ["img/productos/premium-1.jpg"],
+    "reparacion": ["img/productos/reparacion-1.jpg"]
   };
 
   /* Color que aparece en la foto principal de cada producto */
   var PHOTO_COLOR = { cabin: "grafito", medium: "azul", large: "negro", lite: "arena", "cabin-limited": "bosque", "pack-viaje": "azul", "pack-familia": "grafito",
-    "mochila-day": "salvia", weekender: "azul", underseat: "arena", maletin: "cuero", kids: "coral", correa: "coral" };
+    "mochila-day": "salvia", weekender: "azul", underseat: "arena", maletin: "cuero", kids: "coral", correa: "coral",
+    neceser: "grafito", laptop: "negro", almohada: "grafito", "p-asas": "coral" };
 
   /* Fotos de cada producto en los demás colores (recoloreadas a partir de la foto real) */
   var COLOR_PHOTOS = {
