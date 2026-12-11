@@ -286,6 +286,14 @@
       FG.write("cookies", b.dataset.ck); ck.classList.remove("is-in"); document.body.classList.remove("has-cookie"); setTimeout(function () { ck.hidden = true; }, 240);
     });
 
+    // Aviso si el navegador no deja guardar datos de la web: el carrito solo dura en esta pestaña
+    if (!FG.persistent && !FG.read("noStoreOk", false)) {
+      var ns = document.createElement("div");
+      ns.className = "nostore"; ns.setAttribute("role", "status");
+      ns.innerHTML = '<p><strong>Tu navegador no deja guardar datos de esta web.</strong> El carrito se conserva mientras sigas en esta pestaña, pero se vacía si la cierras o abres la tienda en otra. Para evitarlo, pulsa el icono junto a la dirección web, entra en «Configuración del sitio» y permite las cookies y los datos del sitio.</p><button class="btn btn-sm" type="button">Entendido</button>';
+      ns.querySelector("button").addEventListener("click", function () { FG.write("noStoreOk", true); ns.remove(); });
+      document.body.insertBefore(ns, document.body.firstChild);
+    }
     updateBadges();
     document.addEventListener("fg:change", updateBadges);
     window.addEventListener("storage", updateBadges);

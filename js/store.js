@@ -9,7 +9,7 @@
   var mem = (function () { try { var o = JSON.parse(window.name || "{}"); return o && o.__fg ? o.d : {}; } catch (e) { return {}; } })();
   var NO_NAME = { profile: 1, session: 1, accounts: 1 };  // datos personales: solo en memoria
   function keepInName() { try { var d = {}; for (var k in mem) if (!NO_NAME[k]) d[k] = mem[k]; window.name = JSON.stringify({ __fg: 1, d: d }); } catch (e) {} }
-  function valid(v, fallback) { return Array.isArray(fallback) && !Array.isArray(v) ? fallback : v; }
+  function valid(v, fallback) { if (v == null) return fallback; if (Array.isArray(fallback)) return Array.isArray(v) ? v.filter(function (x) { return x != null; }) : fallback; if (fallback && typeof fallback === "object" && typeof v !== "object") return fallback; return v; }
   function read(key, fallback) {
     if (LS) {
       try { var v = LS.getItem("fg:" + key); return v ? valid(JSON.parse(v), fallback) : fallback; }
@@ -23,6 +23,11 @@
     if (!LS) keepInName();
     try { document.dispatchEvent(new CustomEvent("fg:change", { detail: key })); } catch (e) {}
   }
+  /* true si el navegador guarda los datos de la web; false si solo duran en esta pestaña */
+  FG.persistent = !!LS;
+  /* Al volver con el botón «Atrás», Chrome y Safari pueden enseñar la página tal como estaba
+     (con el carrito de entonces). Se recarga para que muestre y guarde el carrito actual. */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
   FG.remove = function (key) { delete mem[key]; if (LS) { try { LS.removeItem("fg:" + key); } catch (e) {} } else keepInName(); };
   FG.read = read; FG.write = write;
 
@@ -56,8 +61,15 @@
   /* ---------- Carrito ---------- */
   // línea: { key, id, qty, color, initials, font, variant }
   FG.cart = {
-    get: function () { return read("cart", []); },
-    count: function () { return this.get().reduce(function (a, l) { return a + l.qty; }, 0); },
+    // Se corrigen líneas guardadas con datos incompletos o de versiones antiguas
+    get: function () {
+      return read("cart", []).filter(function (l) { return l && typeof l === "object" && l.id; }).map(function (l) {
+        l.qty = Math.max(1, Math.min(99, parseInt(l.qty, 10) || 1));
+        if (!l.key) l.key = [l.id, l.color, l.initials, l.font, l.variant].join("|");
+        return l;
+      });
+    },
+    count: function () { return FG.lines().reduce(function (a, x) { return a + x.line.qty; }, 0); },
     clear: function () { write("cart", []); },
     add: function (opt) {
       var p = FG.product(opt.id); if (!p || p.price == null) return null;
@@ -89,7 +101,7 @@
   };
 
   FG.lines = function (cart) {
-    return (cart || FG.cart.get()).filter(function (l) { return FG.product(l.id); }).map(function (l) {
+    return (cart || FG.cart.get()).filter(function (l) { return l && FG.product(l.id); }).map(function (l) {
       var p = FG.product(l.id), unit = FG.unitPrice(l);
       return { line: l, p: p, unit: unit, total: unit * l.qty };
     });

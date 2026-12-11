@@ -666,3 +666,7 @@ button.nav-top { background: none; border: 0; margin: 0; font-family: inherit; c
   .card-buy .btn { width: 100%; padding-inline: 8px; }
   .card-title { overflow-wrap: normal; hyphens: auto; -webkit-hyphens: auto; font-size: .78rem; }
 }
+
+/* Aviso: el navegador no deja guardar datos */
+.nostore { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px var(--gutter); background: #fff4d6; color: #3a2a00; border-bottom: 1px solid #e8d49a; font-size: .86rem; text-align: center; }
+.nostore p { margin: 0; max-width: 880px; }
