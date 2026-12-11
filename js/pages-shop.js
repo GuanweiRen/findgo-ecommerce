@@ -4,13 +4,9 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
 
   /* ================= INICIO ================= */
-  /* Foto real completa (con su fondo blanco) en una tarjeta blanca dentro de una escena SVG.
-     Sin recortes: así no quedan halos ni bordes transparentes sobre los fondos de color. */
-  function photoIn(src, x, y, w, h) {
-    h = h || w; var pd = Math.round(w * 0.04);
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="#fff"/>' +
-      '<image href="' + src + '" x="' + (x + pd) + '" y="' + (y + pd) + '" width="' + (w - 2 * pd) + '" height="' + (h - 2 * pd) + '" preserveAspectRatio="xMidYMid meet"/>';
-  }
+  /* Foto real sin fondo (recorte de calidad en img/escenas) pegada dentro de una escena SVG */
+  function photoIn(src, x, y, w, h) { return '<image href="' + src + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + (h || w) + '" preserveAspectRatio="xMidYMax meet" style="filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))"/>'; }
+
   function nest(artSvg, x, y, w) { return artSvg.replace('<svg viewBox="0 0 200 200"', '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" viewBox="0 0 200 200"'); }
 
   function home() {
@@ -25,7 +21,7 @@
     $("#pitch-art").innerHTML = svgOpen("La maleta FindGo sigue a su dueño y aparece localizada en el mapa") + GRID +
       '<path class="pitch-trail" d="M150 360 C230 360 270 170 430 150" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>' +
       '<circle cx="430" cy="140" r="34" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="430" cy="140" r="7" fill="#fff"/>' + T(430, 200, "TÚ", 'font-size="14" text-anchor="middle"') +
-      '<g class="pitch-bag">' + photoIn("img/productos/cabin-1-coral.jpg", 24, 204, 226) + '</g>' +
+      '<g class="pitch-bag">' + photoIn("img/escenas/cabin-1-coral.webp?v=2", 20, 190, 250) + '</g>' +
       '<circle cx="145" cy="176" r="14" fill="#8fb0ff" class="pulse"/><circle cx="145" cy="176" r="8" fill="#151d5c" stroke="#fff" stroke-width="3"/>' +
       '<rect x="166" y="150" width="148" height="36" fill="#fff"/><text x="180" y="173" font-family="Archivo,sans-serif" font-size="13" font-weight="800" letter-spacing="1.5" fill="#151d5c">CINTA 4 · T2</text></svg>';
     $("#pitch-art-2").innerHTML = svgOpen("La maleta sigue a la persona a 1,5 metros") + GRID +
@@ -33,7 +29,7 @@
       '<path class="pitch-trail" d="M270 330 H420" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>' +
       '<path d="M270 350V362M420 350V362M270 356H420" stroke="#fff" stroke-width="1.5"/>' + T(345, 384, "1,5 M", 'font-size="14" text-anchor="middle"') +
       '<g class="pitch-walk"><circle cx="450" cy="150" r="22" fill="#fff"/><path d="M450 176 V290 M450 290 L424 400 M450 290 L478 400 M450 200 L420 262 M450 200 L482 258" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none"/></g>' +
-      '<g class="pitch-bag">' + photoIn("img/productos/cabin-1-salvia.jpg", 14, 160, 240) + '</g></svg>';
+      '<g class="pitch-bag">' + photoIn("img/escenas/cabin-1-salvia.webp?v=2", 40, 170, 250) + '</g></svg>';
     $("#pitch-art-3").innerHTML = svgOpen("Mapa del aeropuerto con la maleta localizada") + GRID +
       '<path d="M0 400L150 300L270 290L520 120" fill="none" stroke="#fff" stroke-width="2.5"/>' +
       '<rect x="60" y="60" width="150" height="90" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".4"/>' + T(76, 112, "TERMINAL 2", 'font-size="12"') +
@@ -41,7 +37,7 @@
       '<circle cx="270" cy="290" r="22" fill="#9fe3d6" class="pulse"/><path d="M270 296c-16-18-24-30-24-42a24 24 0 0 1 48 0c0 12-8 24-24 42z" fill="#fff"/><circle cx="270" cy="254" r="9" fill="#0f3d3a"/>' +
       '<rect x="296" y="196" width="168" height="40" fill="#fff"/><text x="312" y="222" font-family="Archivo,sans-serif" font-size="14" font-weight="800" letter-spacing="1.5" fill="#0f3d3a">CINTA 4 · AHORA</text></svg>';
     $("#pitch-art-4").innerHTML = svgOpen("Batería extraíble de 98 Wh que viaja en cabina") + GRID +
-      '<g class="pitch-bag">' + photoIn("img/productos/bateria-1.jpg", 120, 30, 280) + '</g>' +
+      '<g class="pitch-bag">' + photoIn("img/escenas/bateria-1.webp?v=2", 110, 40, 300) + '</g>' +
       T(260, 380, "98 Wh", 'font-size="58" text-anchor="middle" style="font-stretch:125%"') + T(260, 420, "SE SACA CON UN CLIC · VA EN CABINA", 'font-size="13" text-anchor="middle" fill-opacity=".85"') + '</svg>';
 
     (function pitchSlider() {
@@ -117,9 +113,9 @@
     $("#trip-seg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; [].forEach.call($("#trip-seg").children, function (x) { x.setAttribute("aria-checked", x === b); }); sizes(b.dataset.d); });
 
     /* Bloques "shop the look" */
-    $("#art-follow").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="La maleta sigue a la persona" style="color:var(--ink)"><path d="M70 470 C150 470 170 230 400 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="400" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="400" cy="190" r="6" fill="currentColor"/><text x="384" y="244" font-family="Archivo,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="currentColor">TÚ</text><text x="196" y="340" font-family="Archivo,sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="currentColor" transform="rotate(-28 196 340)">1,5 M</text>' + photoIn("img/productos/cabin-1-coral.jpg", 20, 290, 250) + '</svg>';
+    $("#art-follow").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="La maleta sigue a la persona" style="color:var(--ink)"><path d="M70 470 C150 470 170 230 400 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="400" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="400" cy="190" r="6" fill="currentColor"/><text x="384" y="244" font-family="Archivo,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="currentColor">TÚ</text><text x="196" y="340" font-family="Archivo,sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="currentColor" transform="rotate(-28 196 340)">1,5 M</text>' + photoIn("img/escenas/cabin-1-coral.webp?v=2", 20, 290, 260) + '</svg>';
     $("#art-map").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="Mapa con la ubicación de la maleta" style="color:var(--ink)"><g stroke="currentColor" stroke-opacity=".18" stroke-width="1" fill="none"><path d="M0 90H480M0 190H480M0 290H480M0 390H480M0 490H480M70 0V560M170 0V560M270 0V560M370 0V560"/></g><path d="M0 470L170 360L290 330L480 190" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="290" cy="330" r="14" fill="currentColor" class="pulse"/><circle cx="290" cy="330" r="8" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><rect x="310" y="262" width="150" height="40" fill="currentColor"/><text x="324" y="287" font-family="Archivo,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="var(--bg)">CINTA 4 · T2</text></svg>';
-    $("#art-bat").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="Batería de 98 Wh" style="color:var(--ink)">' + photoIn("img/productos/bateria-1.jpg", 80, 90, 320) + '<text x="240" y="470" text-anchor="middle" font-family="Archivo,sans-serif" font-size="54" font-weight="800" fill="currentColor" style="font-stretch:125%">98 Wh</text></svg>';
+    $("#art-bat").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="Batería de 98 Wh" style="color:var(--ink)">' + photoIn("img/escenas/bateria-1.webp?v=2", 70, 110, 340) + '<text x="240" y="470" text-anchor="middle" font-family="Archivo,sans-serif" font-size="54" font-weight="800" fill="currentColor" style="font-stretch:125%">98 Wh</text></svg>';
 
     /* Personalización */
     $("#pers").innerHTML = [["p-iniciales", "Iniciales grabadas"], ["p-asas", "Asas y ruedas de color"], ["p-funda-diseno", "Funda con tu diseño"]].map(function (r) { var p = FG.product(r[0]); return '<a class="pers-tile" href="producto.html?id=' + r[0] + '"><div class="pt-art">' + FG.productPic(p, p.colors ? "coral" : null) + '</div><strong>' + r[1] + '</strong><span>Desde ' + FG.eur(p.price) + '</span></a>'; }).join("");

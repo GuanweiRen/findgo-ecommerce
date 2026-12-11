@@ -414,10 +414,10 @@ details.faq p { color: var(--ink-2); padding-bottom: 20px; margin: 0; max-width:
 
 .sum-row.tax { color: var(--ink-2); font-size: .85rem; padding: 2px 0; } .sum-row.total + .sum-row.tax { margin-top: 6px; }
 
-/* Foto de producto en tarjeta blanca sobre fondos de color (portada y cuenta) */
-.pic.shot { inset: auto; top: 50%; left: 50%; width: min(86%, 440px); aspect-ratio: 1; max-height: 92%; transform: translate(-50%, -50%); background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgb(0 0 0 / .16); overflow: hidden; }
-.pic.shot img { mix-blend-mode: normal; inset: 5%; width: 90%; height: 90%; }
-.pic.shot > svg.ini-ov { inset: 5%; width: 90%; height: 90%; }
+/* Foto sin fondo pegada sobre los bloques de color, con una sombra suave */
+.pic.cut img { mix-blend-mode: normal; filter: drop-shadow(0 14px 18px rgb(0 0 0 / .22)); }
+.pic.cut.cut-fb img { mix-blend-mode: multiply; filter: none; }
+
 /* Cambio de diapositiva sin superponer dos fotos: primero se va una y luego entra la otra */
 .slides .sl:not(.on) { transition-duration: 250ms, 250ms; transition-delay: 0s; }
 .slides .sl.on { transition-delay: 230ms, 230ms; }

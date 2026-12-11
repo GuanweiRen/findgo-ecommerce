@@ -148,10 +148,11 @@
     if (!src) return art;
     return '<span class="pic"><img src="' + src + '" alt="' + FG.esc(p.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nopic\')">' + art + (ip ? ip.svg : "") + '</span>';
   };
-  /* Foto real completa en una tarjeta blanca, para fondos de color u oscuros (sin recortar) */
+  /* Foto real sin fondo (recorte en img/escenas) para pegarla sobre fondos de color */
+  FG.cutSrc = function (src) { return src.replace("img/productos/", "img/escenas/").replace(/\.jpg$/, ".webp?v=2"); };
   FG.scenePic = function (p, color, ini) {
     var ip = ini ? FG.iniPhoto(p, color, ini) : null, src = ip ? ip.src : FG.colorPhotos(p, color)[0] || FG.photoFor(p);
     if (!src) return FG.productArt(p, color, ini);
-    return '<span class="pic shot"><img src="' + src + '" alt="" decoding="async">' + (ip ? ip.svg : "") + '</span>';
+    return '<span class="pic cut"><img src="' + FG.cutSrc(src) + '" alt="" decoding="async" onerror="this.onerror=null;this.src=\'' + src + '\';this.parentNode.classList.add(\'cut-fb\')">' + (ip ? ip.svg : "") + '</span>';
   };
 })();
