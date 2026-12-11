@@ -102,10 +102,11 @@
       // Al elegir Bizum o PayPal se copian el teléfono y el correo ya escritos arriba (si no se han editado a mano)
       var zt = $("#z-tel"), pm = $("#pp-mail");
       if (pay === "bizum" && !zt.dataset.touched && f.elements.tel.value.trim()) zt.value = f.elements.tel.value.trim();
-      if (pay === "paypal" && !pm.dataset.touched && f.elements.email.value.trim()) pm.value = f.elements.email.value.trim(); $("#pay").textContent = pay === "transfer" ? "Confirmar pedido" : "Pagar y confirmar"; }
+      if (pay === "paypal" && !pm.dataset.touched && f.elements.email.value.trim()) pm.value = f.elements.email.value.trim(); $("#pay").textContent = pay === "transfer" ? "Confirmar pedido" : "Pagar y confirmar"; var mb0 = document.querySelector("#mpay .btn"); if (mb0) mb0.textContent = $("#pay").textContent; }
     if (pr.bizumTel) { $("#z-tel").value = pr.bizumTel; $("#z-tel").dataset.touched = "1"; }
     if (pr.paypalMail) { $("#pp-mail").value = pr.paypalMail; $("#pp-mail").dataset.touched = "1"; }
     payBox.addEventListener("change", showPay); showPay();
+    $("#c-terms").addEventListener("change", function () { if (this.checked) { $("#terms-err").hidden = true; this.closest(".check").classList.remove("bad"); } });
 
     var num = $("#c-num"), exp = $("#c-exp"), cvc = $("#c-cvc");
     num.addEventListener("input", function () { var v = num.value.replace(/\D/g, "").slice(0, 16); num.value = v.replace(/(.{4})/g, "$1 ").trim(); });
@@ -156,7 +157,7 @@
       if (pay === "bizum") checks.push(mark($("#z-tel"), $("#z-tel").value.replace(/[\s.\-+()]/g, "").replace(/^34/, "").length === 9 && /^[\d\s.\-+()]+$/.test($("#z-tel").value)));
       if (pay === "paypal") checks.push(mark($("#pp-mail"), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#pp-mail").value.trim())));
       if (checks.indexOf(false) > -1) { var bad = f.querySelector(".field.bad input"); if (bad) { bad.focus(); bad.scrollIntoView({ block: "center", behavior: "smooth" }); } return; }
-      if (!$("#c-terms").checked) { FG.toast("Acepta los términos para completar el pedido"); $("#c-terms").focus(); return; }
+      if (!$("#c-terms").checked) { var te = $("#terms-err"); te.hidden = false; $("#c-terms").closest(".check").classList.add("bad"); te.scrollIntoView({ block: "center", behavior: "smooth" }); $("#c-terms").focus({ preventScroll: true }); return; }
       var data = {}; ["name", "last", "email", "tel", "addr", "cp", "city"].forEach(function (k) { data[k] = v(k); });
       data.country = f.elements.country.value;
       var payData = { method: pay };

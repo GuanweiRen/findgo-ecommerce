@@ -280,7 +280,9 @@
 
     // Cookies
     var ck = document.getElementById("cookie");
-    if (!FG.read("cookies", null)) { ck.hidden = false; document.body.classList.add("has-cookie"); requestAnimationFrame(function () { requestAnimationFrame(function () { ck.classList.add("is-in"); }); }); }
+    if (!FG.read("cookies", null)) { ck.hidden = false; document.body.classList.add("has-cookie"); requestAnimationFrame(function () { requestAnimationFrame(function () { ck.classList.add("is-in"); }); });
+      // El contenido final no queda tapado por el aviso: se reserva su altura
+      var ckH = function () { if (!ck.hidden) document.body.style.setProperty("--ck-h", ck.offsetHeight + "px"); }; ckH(); window.addEventListener("resize", ckH); }
     ck.addEventListener("click", function (e) {
       var b = e.target.closest("[data-ck]"); if (!b) return;
       FG.write("cookies", b.dataset.ck); ck.classList.remove("is-in"); document.body.classList.remove("has-cookie"); setTimeout(function () { ck.hidden = true; }, 240);

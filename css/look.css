@@ -686,3 +686,23 @@ button.nav-top { background: none; border: 0; margin: 0; font-family: inherit; c
 .search-dlg .search-res .s-empty button.link-u { display: inline; background: none; border: 0; box-shadow: none; min-height: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
 .ct-filter .ic-filt { display: none; }
 @media (max-width: 959px) { .ct-filter .ic-coll { display: none; } .ct-filter .ic-filt { display: inline-block; } }
+/* Pasos del pago en una sola línea en el móvil */
+@media (max-width: 560px) {
+  .steps { flex-wrap: nowrap; gap: 6px; font-size: .78rem; white-space: nowrap; }
+  .steps li { gap: 6px; } .steps li + li::before { width: 10px; }
+  .steps li span { width: 22px; height: 22px; font-size: .72rem; }
+}
+/* El aviso de cookies no tapa el final de la página */
+body.has-cookie { padding-bottom: var(--ck-h, 0px); }
+@media (max-width: 960px) {
+  body.has-cookie.has-mobile-buy { padding-bottom: calc(var(--ck-h, 0px) + 84px); }
+  body.has-cookie.has-mobile-pay { padding-bottom: calc(var(--ck-h, 0px) + 88px); }
+}
+/* Livi en el móvil: botón más pequeño, y fuera del formulario de pago (allí está «Ayuda» arriba) */
+@media (max-width: 560px) {
+  .bot-fab { min-height: 44px; padding: 0 11px; box-shadow: 0 4px 14px rgb(43 82 240 / .3); }
+  .bot-fab .icon { width: 20px; height: 20px; }
+  body[data-page="checkout"] .bot:not(.is-open), body[data-page="confirm"] .bot:not(.is-open) { display: none; }
+}
+.terms-err { color: var(--danger); font-size: .88rem; font-weight: 500; margin: -4px 0 12px; }
+.check.bad span { color: var(--danger); }
