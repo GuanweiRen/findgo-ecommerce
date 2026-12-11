@@ -706,3 +706,20 @@ body.has-cookie { padding-bottom: var(--ck-h, 0px); }
 }
 .terms-err { color: var(--danger); font-size: .88rem; font-weight: 500; margin: -4px 0 12px; }
 .check.bad span { color: var(--danger); }
+/* Competencia: columna de FindGo destacada y tarjetas en el móvil */
+.comp .us-cell { font-weight: 700; background: var(--surface-2); }
+@media (max-width: 720px) {
+  .comp-wrap { border: 0; background: none; overflow: visible; }
+  .comp-wrap table.comp { min-width: 0; }
+  .comp thead { display: none; }
+  .comp, .comp tbody, .comp tr, .comp td { display: block; width: 100%; }
+  .comp tr { border: 1px solid var(--line); margin-bottom: 12px; background: var(--bg); }
+  .comp td { border: 0; padding: 8px 16px; }
+  .comp td:first-child { font-weight: 800; padding-top: 14px; text-transform: uppercase; font-size: .85rem; letter-spacing: .02em; }
+  .comp td:not(:first-child)::before { content: attr(data-th); display: block; font-size: .74rem; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .comp td.us-cell { padding-bottom: 14px; }
+}
+/* Datos clave de la batería */
+.bat-facts { list-style: none; padding: 0; margin: 4px 0 22px; display: grid; gap: 10px; }
+.bat-facts li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; font-size: .92rem; }
+.bat-facts b { font-weight: 800; font-size: 1.05rem; }

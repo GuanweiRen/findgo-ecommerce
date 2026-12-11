@@ -161,10 +161,10 @@
   ];
 
   var COMPETITION = [
-    ["Maletas que te siguen", "ForwardX (Ovis), Airwheel (SR5)", "600 a 900 €", "Caras, pesadas, casi sin personalización"],
-    ["Maletas smart con batería", "Away, Samsonite (gamas USB)", "250 a 450 €", "No te siguen ni se localizan solas"],
-    ["Maletas de marca tradicionales", "Samsonite, Rimowa, Delsey", "100 a 1.200 €", "Sin seguimiento ni app"],
-    ["Localizadores", "Apple AirTag, Samsung SmartTag, Tile", "30 a 40 €", "Solo localizan y hay que acordarse de ponerlos"]
+    ["Maletas que te siguen", "ForwardX (Ovis), Airwheel (SR5)", "600 a 900 €", "Caras, pesadas, casi sin personalización", "Te sigue igual desde 349 € (Cabin), con iniciales, colores y funda a tu gusto"],
+    ["Maletas smart con batería", "Away, Samsonite (gamas USB)", "250 a 450 €", "No te siguen ni se localizan solas", "Te sigue y la ves en el mapa, también facturada"],
+    ["Maletas de marca tradicionales", "Samsonite, Rimowa, Delsey", "100 a 1.200 €", "Sin seguimiento ni app", "App con mapa, historial y alertas"],
+    ["Localizadores", "Apple AirTag, Samsung SmartTag, Tile", "30 a 40 €", "Solo localizan y hay que acordarse de ponerlos", "Localizador integrado y siempre activo: no tienes que acordarte de nada"]
   ];
 
 

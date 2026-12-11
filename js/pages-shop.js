@@ -123,7 +123,8 @@
     var yes = '<span class="tick">✓</span>', no = '<span class="no">—</span>';
     var rows = [["Precio", function (p) { return "<strong>" + FG.eur(p.price) + "</strong>"; }], ["Medidas", function (p) { return p.dims; }], ["Capacidad", function (p) { return p.litres; }], ["Peso", function (p) { return p.weight; }], ["Follow Me", function (p) { return p.followMe ? yes : no; }], ["Localización en tiempo real", function () { return yes; }], ["Batería extraíble", function (p) { return p.followMe ? yes : no; }], ["Iniciales grabadas", function () { return yes; }], ["Ideal para", function (p) { return esc(p.who); }]];
     $("#cmp").innerHTML = rows.map(function (r) { return "<tr><td>" + r[0] + "</td>" + order.map(function (id) { return "<td>" + r[1](FG.product(id)) + "</td>"; }).join("") + "</tr>"; }).join("");
-    $("#comp").innerHTML = FG.COMPETITION.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + '<tr class="us"><td>FindGo</td><td>Seguimiento + localización + personalización</td><td>229 a 449 € (Cabin 349 €)</td><td>—</td></tr>';
+    var CH = ["Tipo", "Empresas", "Precio aprox.", "Su punto débil", "Qué hace FindGo"];
+    $("#comp").innerHTML = FG.COMPETITION.map(function (r) { return "<tr>" + r.map(function (c, i) { return '<td data-th="' + CH[i] + '"' + (i === 4 ? ' class="us-cell"' : "") + ">" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("");
     var avg = FG.REVIEWS.reduce(function (a, r) { return a + r.r; }, 0) / FG.REVIEWS.length, big = $(".rev-sum .big");
     if (big) big.textContent = avg.toFixed(1).replace(".", ",");
     if ($("#rev-count")) $("#rev-count").textContent = "Valoración media · " + FG.REVIEWS.length + " opiniones";
