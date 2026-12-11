@@ -363,7 +363,7 @@
     var rStars = p.rating ? "★★★★★".slice(0, Math.round(p.rating)) + '<span class="off">' + "★★★★★".slice(Math.round(p.rating)) + '</span>' : "";
     var rate = p.rating ? '<div class="rev-sum p-rev-sum" aria-label="Valoración ' + p.rating.toFixed(1).replace(".", ",") + ' de 5, ' + p.reviews + (p.reviews === 1 ? " opinión" : " opiniones") + '"><span class="big">' + p.rating.toFixed(1).replace(".", ",") + '</span><div><div class="st" aria-hidden="true">' + rStars + '</div><a class="muted small" href="#reviews">' + p.reviews + (p.reviews === 1 ? " opinión" : " opiniones") + '</a></div></div>' : "";
     var subtitle = p.followMe ? "Maleta inteligente con Follow Me" : p.id === "lite" ? "Maleta con localizador GPS" : esc(p.short || "");
-    var h = '<div class="pdp2"><div class="gal" id="gal" aria-label="Imágenes del producto"></div><div class="pinfo">' +
+    var h = '<div class="pdp2"><div class="gal" id="gal" role="region" aria-label="Imágenes del producto" tabindex="0"></div><div class="pinfo">' +
       '<nav class="crumbs" aria-label="Migas"><a href="index.html">Inicio</a> / <a href="catalogo.html?cat=' + p.cat + '">' + FG.CATS[p.cat].name + '</a></nav>' +
       '<div class="p-head"><div><h1 class="p-line">' + esc(FG.lineName(p)) + '</h1><p class="p-name">' + subtitle + (p.dims ? " " + p.dims.split(" × ")[0].replace(/\D/g, "") + " cm" : "") + '</p></div>' + rate + '</div>' +
       '<div class="p-price"><b id="price"></b>' + (p.was ? ' <s>' + FG.eur(p.was) + '</s>' : "") + (p.monthly ? ' <small class="muted">primer mes, cancelable</small>' : "") + ' <small class="muted p-vat">IVA incluido</small><span class="stock"><i></i>En existencias</span></div>';

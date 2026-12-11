@@ -101,7 +101,7 @@
   /* ---------- Drawer "añadido al carrito" ---------- */
   FG.progress = function (t) {
     var net = t.sub - t.discount, pct = Math.min(100, Math.round((net / FG.FREE_FROM) * 100)), missing = Math.max(0, FG.FREE_FROM - net);
-    return '<div class="ship-prog"><p class="ship-msg">' + (missing > 0 ? 'Te faltan <strong>' + FG.eur(missing) + '</strong> para el <strong>envío gratis</strong>' : '<strong>Tienes envío estándar gratis</strong>') + '</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div></div>';
+    return '<div class="ship-prog"><p class="ship-msg">' + (missing > 0 ? 'Te faltan <strong>' + FG.eur(missing) + '</strong> para el <strong>envío gratis</strong>' : '<strong>Tienes envío estándar gratis</strong>') + '</p><div class="bar" role="progressbar" aria-label="Progreso hacia el envío gratis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div></div>';
   };
   /* Recomendaciones: nunca lo que ya está en el carrito ni el producto que se está viendo (except) */
   FG.upsell = function (limit, except) {
@@ -137,8 +137,8 @@
       return '<details><summary>' + FG.CATS[m.cat].name + '</summary>' + m.cols.map(function (col) { return '<p class="mn-t">' + col.t + '</p>' + col.links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + '</a>'; }).join(""); }).join("") + '</details>';
     }).join("");
     return '<a class="skip" href="#main">Saltar al contenido</a>' +
-      (FG.read("annClosed", false) ? "" : '<div class="announce"><div class="ann-in"><span class="ann-l"></span><p class="ann-t">Únete al club y consigue un 10 % de descuento. <a href="index.html#club">HAZ CLIC AQUÍ</a></p>' +
-      '<div class="ann-r"><a class="ann-ship" href="devoluciones.html">' + FG.icon("pin") + '<span>Envío a España</span></a><div class="lang"><button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: español"><span>ES</span>' + FG.icon("chev") + '</button><div class="lang-pop" id="lang-pop" hidden><button class="on" disabled>Español</button><button disabled>English <small>próximamente</small></button></div></div></div><button class="ann-x" id="ann-x" aria-label="Cerrar el aviso">' + FG.icon("close") + '</button></div></div>') +
+      (FG.read("annClosed", false) ? "" : '<div class="announce" role="region" aria-label="Aviso"><div class="ann-in"><span class="ann-l"></span><p class="ann-t">Únete al club y consigue un 10 % de descuento. <a href="index.html#club">HAZ CLIC AQUÍ</a></p>' +
+      '<div class="ann-r"><a class="ann-ship" href="devoluciones.html">' + FG.icon("pin") + '<span>Envío a España</span></a><div class="lang"><button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="ES, idioma: español"><span>ES</span>' + FG.icon("chev") + '</button><div class="lang-pop" id="lang-pop" hidden><button class="on" disabled>Español</button><button disabled>English <small>próximamente</small></button></div></div></div><button class="ann-x" id="ann-x" aria-label="Cerrar el aviso">' + FG.icon("close") + '</button></div></div>') +
       '<header class="site-header"><div class="hbar">' +
       '<div class="h-left"><button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false">' + FG.icon("menu") + '</button></div>' +
       '<a class="logo" href="index.html" aria-label="FindGo, inicio"><img src="img/logo-180.png" alt="FindGo" width="90" height="40"></a>' +
@@ -148,7 +148,7 @@
       (FG.session && FG.session.get() ? '<a class="icon-btn hide-xs" href="cuenta.html" aria-label="Mi cuenta">' + FG.icon("user") + '</a>' :
         '<div class="acc-menu hide-xs"><button class="icon-btn" id="acc-btn" aria-label="Cuenta" aria-haspopup="true" aria-expanded="false">' + FG.icon("user") + '</button><div class="acc-pop" id="acc-pop" hidden><p>¡Hola! Entra o crea tu cuenta para seguir tus pedidos y guardar favoritos.</p><a class="btn btn-primary btn-sm btn-block" href="cuenta.html#entrar">Iniciar sesión</a><a class="btn btn-sm btn-block" href="cuenta.html#registro">Registrarse</a><a class="btn btn-ghost btn-sm btn-block" href="cuenta.html#pedidos">Ver mis pedidos sin cuenta</a></div></div>') +
       '<a class="icon-btn has-badge hide-xs" href="cuenta.html#favoritos" aria-label="Favoritos">' + FG.icon("heart") + '<span class="count" id="fav-count" hidden></span></a>' +
-      '<a class="icon-btn has-badge" href="carrito.html" aria-label="Carrito">' + FG.icon("bag") + '<span class="count" id="cart-count"></span></a></div></div></header>' +
+      '<a class="icon-btn has-badge" href="carrito.html">' + FG.icon("bag") + '<span class="sr-only">Carrito, productos:</span><span class="count" id="cart-count"></span></a></div></div></header>' +
       '<div class="mnav-wrap" id="mnav-wrap" hidden><div class="mnav-back" data-mclose></div><aside class="mnav" aria-label="Menú"><div class="mnav-head"><span class="logo-text">Menú</span><button class="icon-btn" data-mclose aria-label="Cerrar menú">' + FG.icon("close") + '</button></div>' + navM +
       '<div class="mn-links">' + (FG.session && FG.session.get() ? '<a href="cuenta.html">Mi cuenta</a>' : '<a href="cuenta.html#pedidos">Mis pedidos</a><a href="cuenta.html#entrar">Iniciar sesión</a><a href="cuenta.html#registro">Registrarse</a>') + '<a href="cuenta.html#favoritos">Favoritos</a><a href="devoluciones.html">Devoluciones y garantía</a><a href="empresas.html">Empresas</a></div></aside></div>' +
       '<dialog class="search-dlg" id="search-dlg" aria-label="Buscar"><form class="search-form" role="search"><span class="s-ico">' + FG.icon("search") + '</span><input id="search-in" type="search" placeholder="Busca maletas, accesorios…" autocomplete="off" enterkeyhint="search" aria-label="Buscar productos"><button type="button" class="icon-btn" data-close aria-label="Cerrar">' + FG.icon("close") + '</button></form><div class="search-sugg" id="search-sugg"><span>Populares:</span>' + ["Cabin", "Batería", "Candado TSA", "Funda", "Mochila"].map(function (t) { return '<button type="button" data-sugg="' + t + '">' + t + '</button>'; }).join("") + '</div><ul class="search-res" id="search-res"></ul></dialog>' +
@@ -156,7 +156,7 @@
   }
 
   function footerHTML() {
-    return '<section class="trust-row"><div class="container trust-in">' +
+    return '<section class="trust-row" aria-label="Ventajas de comprar en FindGo"><div class="container trust-in">' +
       '<div class="trust-it"><span class="ic">' + FG.icon("truck") + '</span><div><h3>Envío gratuito</h3><p>Envío estándar gratis desde 99 €, en 3 a 5 días laborables.</p></div></div>' +
       '<div class="trust-it"><span class="ic">' + FG.icon("close").replace('<path d="M6 6l12 12M18 6L6 18"/>', '<path d="M4 8h11a5 5 0 0 1 0 10H8"/><path d="M8 4L4 8l4 4"/>') + '</span><div><h3>Devoluciones gratuitas</h3><p>30 días para devolver, con recogida gratis en tu casa.</p></div></div>' +
       '<div class="trust-it"><span class="ic">' + FG.icon("check") + '</span><div><h3>Pago seguro</h3><p>Pago de prueba: no se cobra nada.</p></div></div>' +
@@ -170,7 +170,7 @@
       '</div><div class="container foot-mid"><a class="logo" href="index.html">FindGo</a></div>' +
       '<div class="container foot-bottom"><span>© 2026 FindGo. Precios con IVA incluido.</span></div></footer>' +
       '<div class="cookie" id="cookie" role="dialog" aria-label="Cookies" hidden><p><strong>Cookies.</strong> Usamos cookies técnicas y, si lo aceptas, de analítica para mejorar la tienda. <a href="cookies.html">Más información</a></p><div class="cookie-actions"><button class="btn btn-ghost btn-sm" data-ck="necessary">Solo necesarias</button><button class="btn btn-primary btn-sm" data-ck="all">Aceptar todas</button></div></div>' +
-      '<a class="club-tab" href="index.html#club" aria-label="Únete al club">' + FG.icon("heart").replace(/<path[^>]*\/>/, '<rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 7 9-7"/>') + '</a>';
+      '<aside aria-label="Club FindGo"><a class="club-tab" href="index.html#club" aria-label="Únete al club">' + FG.icon("heart").replace(/<path[^>]*\/>/, '<rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 7 9-7"/>') + '</a></aside>';
   }
 
   function updateBadges() {
@@ -214,6 +214,7 @@
         if (ai && ai !== it) a.blur();
       });
       it.addEventListener("focusin", function () { align(it); });
+      it.addEventListener("focusout", function (e) { if (!e.relatedTarget || !it.contains(e.relatedTarget)) { it.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
       b.addEventListener("click", function (e) { e.stopPropagation();
         if (e.detail > 0 && window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) { location.href = "catalogo.html?cat=" + b.dataset.cat; return; } var on = !it.classList.contains("open"); closeAll(it); align(it); it.classList.toggle("open", on); b.setAttribute("aria-expanded", on); });
     });

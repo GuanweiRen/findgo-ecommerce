@@ -70,7 +70,7 @@
 .mega-feat { margin-left: auto; width: 240px; text-decoration: none; color: var(--ink); display: block; }
 .mega-feat .fa { background: var(--surface-2); border-radius: var(--radius); aspect-ratio: 1; padding: 14px; } .mega-feat .fa svg { width: 100%; height: 100%; }
 .mega-feat span { display: block; margin-top: 10px; font-weight: 600; }
-.nav-item:focus-within .mega { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+/* Con teclado el menú se abre con Intro sobre la categoría (clase .open), así Tab no recorre todos los enlaces */
 @media (hover: hover) and (pointer: fine) {
   .nav-item:hover .mega { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
   .nav-item:hover .nav-top::after { transform: scaleX(1); }
