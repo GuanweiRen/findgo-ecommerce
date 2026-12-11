@@ -73,11 +73,11 @@
     clear: function () { write("cart", []); },
     add: function (opt) {
       var p = FG.product(opt.id); if (!p || p.price == null) return null;
-      var line = { id: p.id, qty: Math.max(1, opt.qty || 1), color: opt.color || null, initials: (opt.initials || "").trim().slice(0, 3).toUpperCase(), variant: opt.variant || null };
+      var line = { id: p.id, qty: Math.max(1, opt.qty || 1), color: opt.color || null, initials: (opt.initials || "").trim().slice(0, 3).toUpperCase(), variant: opt.variant || null, suit: opt.suit || null, design: opt.design ? String(opt.design).slice(0, 80) : null };
       line.font = line.initials ? (FG.FONTS[opt.font] ? opt.font : "clasica") : null;
       var fx = FG.textFx(opt.fx);
       line.tk = line.initials ? fx.k : null; line.tx = line.initials ? fx.x : null; line.ty = line.initials ? fx.y : null;
-      line.key = [line.id, line.color, line.initials, line.font, line.variant, line.tk, line.tx, line.ty].join("|");
+      line.key = [line.id, line.color, line.initials, line.font, line.variant, line.tk, line.tx, line.ty, line.suit, line.design].join("|");
       var cart = this.get(), ex = cart.filter(function (l) { return l.key === line.key; })[0];
       if (ex) ex.qty = Math.min(p.single ? 1 : 99, ex.qty + line.qty); else cart.push(line);
       if (p.single) line.qty = 1;
@@ -93,6 +93,15 @@
     remove: function (key) { write("cart", this.get().filter(function (l) { return l.key !== key; })); }
   };
 
+  /* Detalles de una línea que no son color ni iniciales: talla, maleta a la que va y diseño subido */
+  FG.SUIT_FOR = ["cabin", "medium", "large", "lite"];
+  FG.lineExtras = function (l) {
+    var o = [], p = FG.product(l.id) || {};
+    if (l.variant) o.push((p.variantLabel ? p.variantLabel + ": " : "Talla ") + l.variant);
+    if (l.suit && FG.product(l.suit)) o.push("Para la maleta " + FG.product(l.suit).name.replace(/^FindGo /, ""));
+    if (l.design) o.push("Diseño: " + l.design);
+    return o;
+  };
   FG.unitPrice = function (l) {
     var p = FG.product(l.id), base = p.price;
     if (l.variant && p.variants) { var v = p.variants.filter(function (x) { return x.n === l.variant; })[0]; if (v) base = v.price; }
@@ -224,7 +233,7 @@
 
   FG.orderSummary = function (o) {
     var t = o.totals;
-    return o.lines.map(function (l) { return '<div class="sum-item"><span>' + l.qty + ' × ' + FG.esc(l.name) + (l.initials ? ' (' + FG.esc([l.initials].concat(FG.iniDetails(l)).join(" · ")) + ')' : "") + (l.color ? ' · ' + FG.esc(FG.colorName(l.color)) : "") + (l.variant ? ' · ' + FG.esc(l.variant) : "") + '</span><span class="mono">' + FG.eur(l.unit * l.qty) + '</span></div>'; }).join("") +
+    return o.lines.map(function (l) { return '<div class="sum-item"><span>' + l.qty + ' × ' + FG.esc(l.name) + (l.initials ? ' (' + FG.esc([l.initials].concat(FG.iniDetails(l)).join(" · ")) + ')' : "") + (l.color ? ' · ' + FG.esc(FG.colorName(l.color)) : "") + FG.lineExtras(l).map(function (x) { return ' · ' + FG.esc(x); }).join("") + '</span><span class="mono">' + FG.eur(l.unit * l.qty) + '</span></div>'; }).join("") +
       '<hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><div class="sum-row"><span>Subtotal</span><span>' + FG.eur(t.sub) + '</span></div>' +
       (t.discount ? '<div class="sum-row disc"><span>CLUB10 (−10 %)</span><span>−' + FG.eur(t.discount) + '</span></div>' : "") +
       '<div class="sum-row"><span>Envío ' + (o.shipping === "express" ? "express" : "estándar") + '</span><span>' + (t.ship ? FG.eur(t.ship) : "Gratis") + '</span></div>' + FG.adjHTML(t) + '<div class="sum-row total"><span>Total</span><span>' + FG.eur(t.total) + '</span></div>' + FG.taxHTML(t, o.address && o.address.country);
@@ -242,7 +251,9 @@
     // Frases que se sustituyen antes de dividir en palabras
     var PHRASES = [[/equipaje de mano/g, "cabin"], [/air ?tags?/g, "tag localizador"]];
     // Cada palabra también vale por estas otras
-    var SYN = { grande: ["large"], grandes: ["large"], mediana: ["medium"], mediano: ["medium"], medianas: ["medium"], cabina: ["cabin"], regalo: ["personalizacion"], regalos: ["personalizacion"] };
+    var SYN = { grande: ["large"], grandes: ["large"], mediana: ["medium"], mediano: ["medium"], medianas: ["medium"], cabina: ["cabin"], regalo: ["personalizacion"], regalos: ["personalizacion"],
+      // Colores en femenino o con otro nombre («maleta roja», «gris», «beige»)
+      roja: ["rojo"], rojas: ["rojo"], negra: ["negro"], negras: ["negro"], blanca: ["blanco", "hielo"], blanco: ["hielo"], gris: ["grafito"], beige: ["arena"], verde: ["salvia", "bosque"], naranja: ["coral"], rosa: ["coral"], marron: ["cuero"], azules: ["azul"] };
     var SIZES = ["cabin", "medium", "large"];
     // Frases que dicen que el producto NO tiene algo: no deben contar como coincidencia
     function clean(t) { return t.replace(/\b(sin|ni|no lleva|no incluye|no tiene) followme\b/g, " "); }
@@ -250,6 +261,7 @@
       var specs = (p.spec || []).filter(function (r) { return !/^no\b/i.test(r[1]); }).map(function (r) { return r[0] + " " + r[1]; }).join(" ");
       return [
         [norm(p.name) + (p.followMe ? " followme" : ""), 10],
+        [norm((p.colors || []).map(FG.colorName).join(" ")), 4],
         [norm(FG.CATS[p.cat] ? FG.CATS[p.cat].name : ""), 5],
         [norm([p.size, p.func, p.litres, p.dims, (p.variants || []).map(function (v) { return v.n; }).join(" ")].join(" ")), 4],
         [clean(norm(p.short + " " + p.tag)), 3],

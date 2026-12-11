@@ -5,9 +5,8 @@
   function lineMeta(l) {
     var o = [];
     if (l.color) o.push(FG.colorName(l.color));
-    if (l.variant) o.push("Talla " + l.variant);
     if (l.initials) { var dt = FG.iniDetails(l); o.push("Iniciales: " + l.initials + (dt.length ? " (" + dt.join(", ") + ")" : "")); }
-    return o.join(" · ");
+    return o.concat(FG.lineExtras(l)).join(" · ");
   }
 
   /* Resumen: totales, envío y progreso hacia el envío gratis */
@@ -27,6 +26,7 @@
   function cart() {
     function draw() {
       var lines = FG.lines(), box = $("#lines");
+      var mp = $("#mpay"); mp.hidden = !lines.length; document.body.classList.toggle("has-mobile-pay", !!lines.length);
       if (!lines.length) {
         $("#co").innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>Tu carrito está vacío</h2><p>Añade una maleta y empieza a viajar.</p><a class="btn btn-primary btn-lg" href="catalogo.html?cat=maletas">Ver maletas</a></div>'; return;
       }
@@ -170,7 +170,7 @@
         var lines = FG.lines(), co2 = FG.checkout.get(), t = FG.totals(lines, { code: co2.code, shipping: co2.shipping, country: co2.country });
         var order = {
           id: FG.orders.nextId(), date: new Date().toISOString(), status: pay === "transfer" ? "Pendiente de pago" : "Confirmado", shipping: co2.shipping, code: t.club ? "CLUB10" : "", totals: t, address: co2.data, payment: payData, last4: payData.last4 || "", returns: [],
-          lines: lines.map(function (x) { return { id: x.p.id, name: x.p.name, qty: x.line.qty, unit: x.unit, color: x.line.color, variant: x.line.variant, initials: x.line.initials, font: x.line.font, tk: x.line.tk, tx: x.line.tx, ty: x.line.ty, nonReturnable: !!(x.p.nonReturnable || x.line.initials), monthly: !!x.p.monthly }; })
+          lines: lines.map(function (x) { return { id: x.p.id, name: x.p.name, qty: x.line.qty, unit: x.unit, color: x.line.color, variant: x.line.variant, suit: x.line.suit, design: x.line.design, initials: x.line.initials, font: x.line.font, tk: x.line.tk, tx: x.line.tx, ty: x.line.ty, nonReturnable: !!(x.p.nonReturnable || x.line.initials), monthly: !!x.p.monthly }; })
         };
         FG.orders.add(order);
         if (order.lines.some(function (l) { return l.id === "premium"; })) FG.subs.set(true);

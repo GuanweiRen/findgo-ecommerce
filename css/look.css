@@ -670,3 +670,19 @@ button.nav-top { background: none; border: 0; margin: 0; font-family: inherit; c
 /* Aviso: el navegador no deja guardar datos */
 .nostore { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px var(--gutter); background: #fff4d6; color: #3a2a00; border-bottom: 1px solid #e8d49a; font-size: .86rem; text-align: center; }
 .nostore p { margin: 0; max-width: 880px; }
+
+/* Test de usabilidad (11-12-2026) */
+.acc details[open] summary::after { content: ""; }
+.p-head { flex-wrap: wrap; }
+.p-head > div:first-child { min-width: 0; }
+.p-for .p-lab span { color: var(--ink-2); }
+.p-for .hint { margin: 10px 0 0; }
+.p-for.bad .boxes .box { border-color: var(--danger); }
+.p-up input[type=file] { width: 100%; padding: 12px; border: 1px dashed var(--line); background: var(--surface-2); font: inherit; cursor: pointer; }
+.up-prev { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: .9rem; overflow-wrap: anywhere; }
+.up-prev img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--line); }
+.search-res .s-empty { line-height: 1.9; }
+.search-dlg .search-res .s-empty a { display: inline; padding: 0; min-height: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 5px; }
+.search-dlg .search-res .s-empty button.link-u { display: inline; background: none; border: 0; box-shadow: none; min-height: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.ct-filter .ic-filt { display: none; }
+@media (max-width: 959px) { .ct-filter .ic-coll { display: none; } .ct-filter .ic-filt { display: inline-block; } }

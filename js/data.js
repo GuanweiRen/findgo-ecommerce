@@ -77,14 +77,14 @@
       desc: "Maleta pequeña para los más viajeros, con módulo localizador. Se puede montar y se lleva de la mano." },
 
     // PERSONALIZACION
-    { id: "p-iniciales", cat: "personalizacion", name: "Iniciales grabadas", price: 19, kind: "engrave", size: "-", func: "grabado", trip: "-", nonReturnable: true, initials: true, needsInitials: true,
-      short: "Hasta 3 letras grabadas en la maleta.", desc: "Grabado láser de hasta tres iniciales. Al ser un producto personalizado no admite devolución salvo defecto (art. 103 TRLGDCU)." },
-    { id: "p-asas", cat: "personalizacion", name: "Asas y ruedas de color", price: 25, kind: "wheel", size: "-", func: "color", trip: "-", colors: SUIT.concat("cuero"),
-      short: "Cambia el color de asas y ruedas.", desc: "Kit de asas y ruedas en el color que elijas, para que tu maleta sea fácil de reconocer en la cinta." },
-    { id: "p-funda-diseno", cat: "personalizacion", name: "Funda con tu diseño", price: 45, kind: "cover", size: "-", func: "funda", trip: "-", nonReturnable: true,
-      short: "Sube tu imagen y la imprimimos.", desc: "Funda protectora impresa con la imagen que tú elijas. Producto personalizado: no admite devolución salvo defecto (art. 103 TRLGDCU)." },
+    { id: "p-iniciales", cat: "personalizacion", name: "Iniciales grabadas", price: 19, kind: "engrave", size: "-", func: "grabado", trip: "-", nonReturnable: true, initials: true, needsInitials: true, forSuit: true,
+      short: "Hasta 3 letras grabadas en tu maleta FindGo.", desc: "Grabado láser de hasta tres iniciales. Al ser un producto personalizado no admite devolución salvo defecto (art. 103 TRLGDCU)." },
+    { id: "p-asas", cat: "personalizacion", name: "Asas y ruedas de color", price: 25, kind: "wheel", size: "-", func: "color", trip: "-", colors: SUIT.concat("cuero"), forSuit: true,
+      short: "Cambia el color de asas y ruedas de tu FindGo.", desc: "Kit de asas y ruedas en el color que elijas, para que tu maleta sea fácil de reconocer en la cinta." },
+    { id: "p-funda-diseno", cat: "personalizacion", name: "Funda con tu diseño", price: 45, kind: "cover", size: "-", func: "funda", trip: "-", nonReturnable: true, forSuit: true, upload: true,
+      short: "Sube tu imagen y la imprimimos en una funda a medida.", desc: "Funda protectora impresa con la imagen que tú elijas. Producto personalizado: no admite devolución salvo defecto (art. 103 TRLGDCU)." },
     { id: "p-etiqueta", cat: "personalizacion", name: "Etiqueta de cuero grabada", price: 18, kind: "tag", size: "-", func: "etiqueta", trip: "-", nonReturnable: true, initials: true, needsInitials: true,
-      short: "Etiqueta de cuero con tus iniciales.", desc: "Etiqueta de cuero con grabado a tu nombre o iniciales. Producto personalizado: no admite devolución salvo defecto (art. 103 TRLGDCU)." },
+      short: "Etiqueta de cuero con tus iniciales, para cualquier maleta o bolsa.", desc: "Etiqueta de cuero con grabado a tu nombre o iniciales. Producto personalizado: no admite devolución salvo defecto (art. 103 TRLGDCU)." },
 
     // ACCESORIOS
     { id: "bateria", cat: "accesorios", name: "Batería extra 98 Wh", price: 59, kind: "battery", size: "-", func: "energia", trip: "-",

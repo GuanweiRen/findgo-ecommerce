@@ -319,6 +319,14 @@
     var pc = FG.PHOTO_COLOR && FG.PHOTO_COLOR[p.id];
     var s = { color: p.colors ? (qc && p.colors.indexOf(qc) > -1 ? qc : pc && p.colors.indexOf(pc) > -1 ? pc : p.colors[0]) : null, variant: p.variants ? p.variants[0].n : null, initials: "", font: "clasica", fx: FG.textFx(), qty: 1 };
     var needIni = !!p.needsInitials;
+    /* Personalización suelta: hay que decir a qué maleta va. Si ya hay una en el carrito, se propone esa */
+    var FOR = FG.SUIT_FOR, cartSuits = FG.cart.get().map(function (l) { return l.id === "cabin-limited" ? "cabin" : l.id; }).filter(function (id) { return FOR.indexOf(id) > -1; });
+    if (p.forSuit) { s.suit = cartSuits[0] || null; s.design = null; }
+    var FOR_HINT = {
+      "p-iniciales": "¿Vas a comprar la maleta? Escribe las iniciales en su ficha (+19 €) y te llega ya grabada. ¿Ya tienes una FindGo? Te la recogemos gratis, la grabamos y te la devolvemos en 5 días laborables.",
+      "p-asas": "Kit que montas tú en 5 minutos, con la llave incluida. Si la maleta va en este mismo pedido, te llega ya montado.",
+      "p-funda-diseno": "La funda se hace a la medida del modelo que elijas. Si la maleta va en este mismo pedido, te llegan juntas."
+    };
     function unit() {
       var base = p.price;
       if (p.variants) base = p.variants.filter(function (v) { return v.n === s.variant; })[0].price;
@@ -363,6 +371,8 @@
       '<div class="p-head"><div><h1 class="p-line">' + esc(FG.lineName(p)) + '</h1><p class="p-name">' + subtitle + (p.dims ? " " + p.dims.split(" × ")[0].replace(/\D/g, "") + " cm" : "") + '</p></div>' + rate + '</div>' +
       '<div class="p-price"><b id="price"></b>' + (p.was ? ' <s>' + FG.eur(p.was) + '</s>' : "") + (p.monthly ? ' <small class="muted">primer mes, cancelable</small>' : "") + ' <small class="muted p-vat">IVA incluido</small><span class="stock"><i></i>En existencias</span></div>';
     if (p.initials && !needIni) h += '<div class="p-offer">Iniciales grabadas: +' + FG.eur(19) + '</div>';
+    if (p.forSuit) h += '<div class="field p-opt p-for" id="for-box"><div class="p-lab"><b>¿Para qué maleta?</b> <span>' + (cartSuits.length ? "Te proponemos la de tu carrito" : "Elige el modelo") + '</span></div><div class="boxes" role="radiogroup" aria-label="Para qué maleta">' + FOR.map(function (sid) { var q = FG.product(sid); return '<button type="button" class="box" role="radio" aria-checked="false" data-suit="' + sid + '">' + esc(FG.lineName(q)) + '<small>' + (cartSuits.indexOf(sid) > -1 ? "En tu carrito" : q.dims.split(" × ")[0] + " cm") + '</small></button>'; }).join("") + '</div><span class="err">Elige para qué maleta es.</span><p class="hint">' + esc(FOR_HINT[p.id] || "") + '</p></div>';
+    if (p.upload) h += '<div class="field p-up" id="up-box"><label for="up">Tu imagen</label><input type="file" id="up" accept="image/png,image/jpeg,image/webp"><div class="up-prev" id="up-prev" hidden></div><span class="hint">JPG o PNG en buena calidad. Antes de imprimir te enviamos una prueba por correo para que la apruebes.</span><span class="err">Sube la imagen que quieres en la funda.</span></div>';
     if (isSuit) h += '<div class="p-opt"><div class="p-lab"><b>Tamaño</b> <span>' + p.dims + '</span> <a href="index.html#tamano">Guía de tamaños</a></div><div class="boxes">' + SUIT.map(function (sid) { var q = FG.product(sid); return '<a class="box' + (sid === p.id ? " on" : "") + '" href="producto.html?id=' + sid + (s.color ? "&color=" + s.color : "") + '"' + (sid === p.id ? ' aria-current="page"' : "") + '>' + esc(FG.lineName(q)) + '<small>' + q.dims.split(" × ")[0] + ' cm</small></a>'; }).join("") + '</div></div>';
     if (p.variants) h += '<div class="p-opt"><div class="p-lab"><b>' + (p.variantLabel || "Talla de la maleta") + '</b></div><div class="boxes" role="radiogroup" aria-label="' + (p.variantLabel || "Talla") + '">' + p.variants.map(function (v) { return '<button class="box" role="radio" aria-checked="false" data-variant="' + v.n + '">' + v.n + '<small>' + FG.eur(v.price) + '</small></button>'; }).join("") + '</div></div>';
     if (p.colors) h += '<div class="p-opt"><div class="p-lab"><b>Color</b> <span id="color-name"></span></div><div class="swatches" role="radiogroup" aria-label="Color">' + p.colors.map(function (c) { return '<button class="swatch" role="radio" aria-checked="false" data-color="' + c + '" aria-label="' + FG.colorName(c) + '"><i style="background:' + FG.COLORS[c].hex + '"></i></button>'; }).join("") + '</div></div>';
@@ -372,8 +382,8 @@
     if (p.nonReturnable && !p.initials) h += '<div class="note warn">Producto personalizado: no admite devolución salvo defecto (art. 103 TRLGDCU).</div>';
     if (p.monthly) h += '<div class="note">Suscripción: 2,99 € al mes, cancelable desde Mi cuenta. No se aplica el código CLUB10.</div>';
     h += '<div class="p-buy">' + '<button class="btn btn-primary btn-block btn-lg" id="add">Añadir al carrito</button><button class="fav-line" data-fav="' + p.id + '" aria-pressed="false">' + FG.icon("heart") + '<span>Añadir a favoritos</span></button></div>' +
-      '<div class="p-strip">Envío estándar gratis desde ' + FG.eur(99) + ' · Devolución gratuita en 30 días</div>' +
-      '<div class="p-reass"><div>' + FG.icon("truck") + '<span>Envíos gratis desde ' + FG.eur(99) + '<br>Devoluciones gratuitas</span></div><div>' + FG.icon("pin") + '<span>Recíbela entre<br>' + FG.deliveryText() + '</span></div></div>';
+      '<div class="p-strip">Envío estándar gratis desde ' + FG.eur(99) + (p.nonReturnable ? ' · Personalizado: sin devolución salvo defecto' : ' · Devolución gratuita en 30 días') + '</div>' +
+      '<div class="p-reass"><div>' + FG.icon("truck") + '<span>Envíos gratis desde ' + FG.eur(99) + '<br>' + (p.nonReturnable ? "Garantía por defecto de fábrica" : "Devoluciones gratuitas") + '</span></div><div>' + FG.icon("pin") + '<span>Recíbela entre<br>' + FG.deliveryText() + '</span></div></div>';
     var spec = p.spec || [];
     if (p.dims) spec = [["Medidas", p.dims]].concat(spec);
     if (p.litres) spec = [["Capacidad", p.litres]].concat(p.weight ? [["Peso", p.weight]] : []).concat(spec);
@@ -394,6 +404,7 @@
       if (p.colors) { $("#color-name").textContent = FG.colorName(s.color); root.querySelectorAll(".swatch").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.color === s.color); }); }
       if (p.initials) { $("#font-name").textContent = FG.FONTS[s.font].n; root.querySelectorAll("[data-font]").forEach(function (b) { var on = b.dataset.font === s.font; b.setAttribute("aria-checked", on); b.classList.toggle("on", on); }); }
       if (p.initials) { $("#drag-hint").hidden = !s.initials; wireDrag(); }
+      if (p.forSuit) root.querySelectorAll("[data-suit]").forEach(function (b) { var on = b.dataset.suit === s.suit; b.setAttribute("aria-checked", on); b.classList.toggle("on", on); });
       if (p.variants) root.querySelectorAll("[data-variant]").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.variant === s.variant); b.classList.toggle("on", b.dataset.variant === s.variant); });
       if (isSuit) root.querySelectorAll(".boxes a.box").forEach(function (a) { a.href = a.href.replace(/&color=[^&]*/, "") + (s.color ? "&color=" + s.color : ""); });
     }
@@ -432,12 +443,15 @@
       place(); s.fx = FG.textFx(s.fx);
     }
     function add() {
+      if (p.forSuit && !s.suit) { var fb0 = $("#for-box"); fb0.classList.add("bad"); fb0.scrollIntoView({ block: "center", behavior: "smooth" }); var b0 = fb0.querySelector("[data-suit]"); if (b0) b0.focus({ preventScroll: true }); return; }
+      if (p.upload && !s.design) { var ub = $("#up-box"); ub.classList.add("bad"); ub.scrollIntoView({ block: "center", behavior: "smooth" }); $("#up").focus({ preventScroll: true }); return; }
       if (needIni && !s.initials) { $("#ini").closest(".field").classList.add("bad"); $("#ini").focus(); return; }
-      var l = FG.cart.add({ id: p.id, qty: s.qty, color: s.color, variant: s.variant, initials: s.initials, font: s.font, fx: s.fx });
+      var l = FG.cart.add({ id: p.id, qty: s.qty, color: s.color, variant: s.variant, initials: s.initials, font: s.font, fx: s.fx, suit: s.suit, design: s.design });
       if (l) FG.showAdded(l);
     }
     root.addEventListener("click", function (e) {
       var c = e.target.closest("[data-color]"); if (c) { s.color = c.dataset.color; render(); return; }
+      var su = e.target.closest("[data-suit]"); if (su) { s.suit = su.dataset.suit; $("#for-box").classList.remove("bad"); render(); return; }
       var fo = e.target.closest("[data-font]"); if (fo) { s.font = fo.dataset.font; render(); return; }
       if (e.target.closest("#fx-reset")) { s.fx = FG.textFx(); render(); return; }
       var v = e.target.closest("[data-variant]"); if (v) { s.variant = v.dataset.variant; render(); return; }
@@ -446,6 +460,14 @@
     });
     var ini = $("#ini");
     if (ini) ini.addEventListener("input", function () { ini.value = ini.value.replace(/[^A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñÀ-ÿ]/g, "").toUpperCase().slice(0, 3); s.initials = ini.value; ini.closest(".field").classList.remove("bad"); render(); });
+    var up = $("#up");
+    if (up) up.addEventListener("change", function () {
+      var f = up.files && up.files[0], pv = $("#up-prev");
+      if (!f) { s.design = null; pv.hidden = true; return; }
+      if (!/^image\//.test(f.type)) { s.design = null; up.value = ""; $("#up-box").classList.add("bad"); return; }
+      s.design = f.name; $("#up-box").classList.remove("bad");
+      var url = URL.createObjectURL(f); pv.innerHTML = '<img src="' + url + '" alt="Vista previa de tu imagen"><span>' + esc(f.name) + '</span>'; pv.hidden = false;
+    });
     $("#mbuy-btn").addEventListener("click", add);
     $("#mbuy").classList.add("on"); document.body.classList.add("has-mobile-buy");
     // En escritorio la barra de compra aparece cuando el botón principal sale de la pantalla

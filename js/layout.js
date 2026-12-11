@@ -89,7 +89,7 @@
       '<p class="card-desc">' + esc(FG.cardDesc(p)) + '</p>' +
       (p.rating ? '<div class="rate"><span class="st" aria-hidden="true">★★★★★</span><span>' + p.rating.toFixed(1).replace(".", ",") + ' (' + p.reviews + ')</span></div>' : "") +
       '<div class="card-foot"><span class="price">' + FG.priceText(p) + (p.was ? ' <s>' + FG.eur(p.was) + '</s>' : "") + '</span>' +
-      '</div>' + (!buyable ? "" : p.needsInitials ? '<div class="card-buy"><a class="btn btn-sm" href="' + esc(href) + '">Personalizar</a></div>' :
+      '</div>' + (!buyable ? "" : p.needsInitials || p.forSuit ? '<div class="card-buy"><a class="btn btn-sm" href="' + esc(href) + '">Personalizar</a></div>' :
       '<div class="card-buy"><button class="btn btn-sm" data-quick="' + esc(p.id) + '"' + (col ? ' data-color="' + col + '"' : "") + ' aria-label="Añadir al carrito: ' + nm + '">Añadir</button><button class="btn btn-sm btn-primary" data-buy="' + esc(p.id) + '"' + (col ? ' data-color="' + col + '"' : "") + ' aria-label="Comprar ahora: ' + nm + '">Comprar</button></div>') + '</div></article>';
   };
   /* Compra rápida desde una tarjeta: el color de la foto (o el primero) y la primera talla */
@@ -113,7 +113,7 @@
     var x = FG.lines([line])[0], d = document.getElementById("drawer"), cart = FG.lines(), t = FG.totals(cart, { code: FG.checkout.get().code });
     var opts = [];
     if (line.color) opts.push(FG.colorName(line.color));
-    if (line.variant) opts.push(line.variant);
+    opts = opts.concat(FG.lineExtras(line).map(esc));
     if (line.initials) { var dt = FG.iniDetails(line); opts.push("Iniciales: " + esc(line.initials) + (dt.length ? " (" + esc(dt.join(", ")) + ")" : "")); }
     var up = FG.upsell(2);
     d.querySelector(".drawer-inner").innerHTML =
