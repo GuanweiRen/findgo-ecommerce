@@ -344,7 +344,7 @@
     }
     function img(src, alt, lazy) { return '<img class="gal-photo" src="' + src + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : "") + ' decoding="async" onerror="this.closest(\'.gal-p\').remove()">'; }
     function viewArt(v) {
-      if (v === "photo:0" && ip) return { svg: img(ip.src, p.name) + ip.svg, cap: FG.INI_BASE[p.id] ? "Así quedan tus iniciales grabadas en una Cabin azul noche." : "Así quedan tus iniciales en " + FG.colorName(s.color).toLowerCase() + "." };
+      if (v === "photo:0" && ip) return { svg: img(ip.src, p.name) + ip.svg, cap: FG.INI_TAG[p.id] ? "Así quedará grabada tu etiqueta. Puedes mover y cambiar el tamaño del texto." : FG.INI_BASE[p.id] ? "Así quedan tus iniciales grabadas en una Cabin azul noche." : "Así quedan tus iniciales en " + FG.colorName(s.color).toLowerCase() + "." };
       if (v.indexOf("photo:") === 0) {
         var n = +v.slice(6), cap = "";
         if (!n && s.initials) cap = "Foto de ejemplo. Grabaremos «" + s.initials + "» en la tuya.";
@@ -403,7 +403,7 @@
       var NS = "http://www.w3.org/2000/svg", z = t.getAttribute("data-zone").split(",").map(Number);
       var box = document.createElementNS(NS, "rect"), hd = document.createElementNS(NS, "circle");
       box.setAttribute("class", "ini-box"); hd.setAttribute("class", "ini-h"); hd.setAttribute("r", "6");
-      svg.appendChild(box); svg.appendChild(hd);
+      t.parentNode.appendChild(box); t.parentNode.appendChild(hd);
       var base = parseFloat(t.getAttribute("font-size")) / s.fx.k;
       function place() {
         t.setAttribute("x", z[0] + z[2] * s.fx.x); t.setAttribute("y", z[1] + z[3] * s.fx.y); t.setAttribute("font-size", base * s.fx.k);
@@ -416,7 +416,7 @@
         box.setAttribute("x", b.x - 3); box.setAttribute("y", b.y - 3); box.setAttribute("width", b.width + 6); box.setAttribute("height", b.height + 6);
         hd.setAttribute("cx", b.x + b.width + 3); hd.setAttribute("cy", b.y + b.height + 3);
       }
-      function pt(e) { var p0 = svg.createSVGPoint(); p0.x = e.clientX; p0.y = e.clientY; return p0.matrixTransform(svg.getScreenCTM().inverse()); }
+      function pt(e) { var p0 = svg.createSVGPoint(); p0.x = e.clientX; p0.y = e.clientY; return p0.matrixTransform(t.parentNode.getScreenCTM().inverse()); }
       var mode = null, st0, f0;
       function down(m) { return function (e) { mode = m; st0 = pt(e); f0 = { k: s.fx.k, x: s.fx.x, y: s.fx.y }; try { e.target.setPointerCapture(e.pointerId); } catch (er) {} e.preventDefault(); e.stopPropagation(); }; }
       function move(e) {

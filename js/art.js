@@ -124,7 +124,16 @@
   /* Iniciales grabadas sobre la foto real del color elegido: {src, svg} o null si no hay foto de ese color */
   /* Productos sin foto grabable propia que muestran las iniciales sobre la foto de otra maleta: id -> [maleta, color] */
   FG.INI_BASE = { "p-iniciales": ["cabin", "azul"] };
+  /* Etiqueta de cuero: foto real sin grabado y las letras del cliente hundidas en el cuero, giradas como la etiqueta */
+  FG.INI_TAG = { "p-etiqueta": { src: "img/productos/p-etiqueta-lisa.jpg", cx: 85.1, cy: 112.9, rot: -42, w: 84, h: 40, fs: 21 } };
   FG.iniPhoto = function (p, color, ini, font, fx) {
+    var tg = FG.INI_TAG[p.id];
+    if (tg) {
+      if (!ini) return null;
+      var TF = FG.FONTS[font] || FG.FONTS.clasica, tf = FG.textFx(fx), tz = [tg.cx - tg.w / 2, tg.cy + 7.5 - tg.h * .54, tg.w, tg.h].map(function (v) { return Math.round(v * 10) / 10; });
+      return { src: tg.src, svg: '<svg class="ini-ov" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g transform="rotate(' + tg.rot + ' ' + tg.cx + ' ' + tg.cy + ')">' +
+        '<text class="ini-txt" data-zone="' + tz.join(",") + '" x="' + (tz[0] + tz[2] * tf.x) + '" y="' + (tz[1] + tz[3] * tf.y) + '" text-anchor="middle" font-family="' + TF.f.replace(/"/g, "'") + '" font-weight="' + Math.max(TF.w, 600) + '" font-size="' + tg.fs * TF.k * tf.k + '" fill="rgba(62,28,12,.82)" letter-spacing="' + TF.ls + '" style="filter:drop-shadow(.45px .6px 0 rgba(255,212,170,.5)) drop-shadow(-.35px -.45px .2px rgba(30,10,2,.45))">' + FG.esc(ini) + '</text></g></svg>' };
+    }
     var b = FG.INI_BASE[p.id]; if (b) { p = FG.product(b[0]); color = b[1]; }
     var zf = FG.INI_ZONE[p.id], src = zf && ini ? FG.colorPhotos(p, color)[0] : "";
     if (!src) return null;
