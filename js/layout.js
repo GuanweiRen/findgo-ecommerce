@@ -76,9 +76,9 @@
   FG.card = function (p, opt) {
     var col = opt && opt.color && p.colors && p.colors.indexOf(opt.color) > -1 ? opt.color : null;
     var href = p.href || "producto.html?id=" + encodeURIComponent(p.id) + (col ? "&color=" + encodeURIComponent(col) : "");
-    var quick = p.price != null && !p.colors && !p.variants && !p.needsInitials;
+    var buyable = p.price != null && !p.href, nm = esc(p.name);
     var dots = "";
-    if (p.colors && !col) {
+    if (p.colors && p.colors.length > 1 && !col) {
       dots = '<span class="dots" aria-label="' + p.colors.length + ' colores">' + p.colors.slice(0, 6).map(function (c) { return '<i style="background:' + FG.COLORS[c].hex + '"></i>'; }).join("") + (p.colors.length > 6 ? '<b>+' + (p.colors.length - 6) + '</b>' : "") + '</span>';
     }
     var fav = FG.favs.has(p.id);
@@ -89,7 +89,13 @@
       '<p class="card-desc">' + esc(FG.cardDesc(p)) + '</p>' +
       (p.rating ? '<div class="rate"><span class="st" aria-hidden="true">★★★★★</span><span>' + p.rating.toFixed(1).replace(".", ",") + ' (' + p.reviews + ')</span></div>' : "") +
       '<div class="card-foot"><span class="price">' + FG.priceText(p) + (p.was ? ' <s>' + FG.eur(p.was) + '</s>' : "") + '</span>' +
-      (quick ? '<button class="btn btn-sm" data-quick="' + esc(p.id) + '">Añadir</button>' : "") + '</div></div></article>';
+      '</div>' + (!buyable ? "" : p.needsInitials ? '<div class="card-buy"><a class="btn btn-sm" href="' + esc(href) + '">Personalizar</a></div>' :
+      '<div class="card-buy"><button class="btn btn-sm" data-quick="' + esc(p.id) + '"' + (col ? ' data-color="' + col + '"' : "") + ' aria-label="Añadir al carrito: ' + nm + '">Añadir</button><button class="btn btn-sm btn-primary" data-buy="' + esc(p.id) + '"' + (col ? ' data-color="' + col + '"' : "") + ' aria-label="Comprar ahora: ' + nm + '">Comprar</button></div>') + '</div></article>';
+  };
+  /* Compra rápida desde una tarjeta: el color de la foto (o el primero) y la primera talla */
+  FG.quickOpt = function (p, color) {
+    var pc = color || FG.PHOTO_COLOR && FG.PHOTO_COLOR[p.id];
+    return { id: p.id, color: p.colors ? (pc && p.colors.indexOf(pc) > -1 ? pc : p.colors[0]) : null, variant: p.variants ? p.variants[0].n : null };
   };
 
   /* ---------- Drawer "añadido al carrito" ---------- */
@@ -97,9 +103,10 @@
     var net = t.sub - t.discount, pct = Math.min(100, Math.round((net / FG.FREE_FROM) * 100)), missing = Math.max(0, FG.FREE_FROM - net);
     return '<div class="ship-prog"><p class="ship-msg">' + (missing > 0 ? 'Te faltan <strong>' + FG.eur(missing) + '</strong> para el <strong>envío gratis</strong>' : '<strong>Tienes envío estándar gratis</strong>') + '</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div></div>';
   };
-  FG.upsell = function (limit) {
+  /* Recomendaciones: nunca lo que ya está en el carrito ni el producto que se está viendo (except) */
+  FG.upsell = function (limit, except) {
     var inCart = FG.cart.get().map(function (l) { return l.id; });
-    var ids = ["bateria", "candado", "p-etiqueta", "tag", "cargador", "bascula"].filter(function (id) { return inCart.indexOf(id) < 0 && FG.product(id) && !FG.product(id).needsInitials && !FG.product(id).colors && !FG.product(id).variants; });
+    var ids = ["bateria", "candado", "p-etiqueta", "tag", "cargador", "bascula", "adaptador", "organizadores"].filter(function (id) { return id !== except && inCart.indexOf(id) < 0 && FG.product(id) && !FG.product(id).needsInitials && !FG.product(id).colors && !FG.product(id).variants; });
     return ids.slice(0, limit || 2).map(FG.product);
   };
   FG.showAdded = function (line) {
@@ -207,7 +214,8 @@
         if (ai && ai !== it) a.blur();
       });
       it.addEventListener("focusin", function () { align(it); });
-      b.addEventListener("click", function (e) { e.stopPropagation(); var on = !it.classList.contains("open"); closeAll(it); align(it); it.classList.toggle("open", on); b.setAttribute("aria-expanded", on); });
+      b.addEventListener("click", function (e) { e.stopPropagation();
+        if (e.detail > 0 && window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) { location.href = "catalogo.html?cat=" + b.dataset.cat; return; } var on = !it.classList.contains("open"); closeAll(it); align(it); it.classList.toggle("open", on); b.setAttribute("aria-expanded", on); });
     });
     document.addEventListener("click", function (e) { if (!e.target.closest(".main-nav")) closeAll(); });
     var mainNav = document.querySelector(".main-nav");
@@ -264,7 +272,9 @@
       var f = e.target.closest("[data-fav]");
       if (f) { var on = FG.favs.toggle(f.dataset.fav); document.querySelectorAll('[data-fav="' + f.dataset.fav + '"]').forEach(function (b) { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); FG.toast(on ? "Añadido a favoritos" : "Quitado de favoritos"); return; }
       var qk = e.target.closest("[data-quick]");
-      if (qk) { var l = FG.cart.add({ id: qk.dataset.quick }); if (l) FG.showAdded(l); return; }
+      if (qk) { var l = FG.cart.add(FG.quickOpt(FG.product(qk.dataset.quick), qk.dataset.color)); if (l) FG.showAdded(l); return; }
+      var bn = e.target.closest("[data-buy]");
+      if (bn) { if (FG.cart.add(FG.quickOpt(FG.product(bn.dataset.buy), bn.dataset.color))) location.href = "checkout.html"; return; }
       if (e.target.closest("[data-fake]")) { e.preventDefault(); FG.toast("Enlace no disponible"); }
     });
 

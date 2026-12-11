@@ -114,8 +114,10 @@
 .style-tile { color: var(--ink); text-decoration: none; display: block; }
 .st-art { aspect-ratio: 9 / 10; position: relative; overflow: hidden; }
 .st-art svg { position: absolute; inset: 12%; width: 76%; height: 76%; transition: transform 400ms var(--ease-out); }
-.style-tile span { display: block; margin-top: 14px; font-weight: 800; font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase; font-size: .92rem; border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; width: fit-content; }
-@media (hover: hover) and (pointer: fine) { .style-tile:hover .st-art svg { transform: scale(1.04); } }
+.style-tile > span { display: block; margin-top: 14px; font-weight: 800; font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase; font-size: .92rem; border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; width: fit-content; }
+@media (hover: hover) and (pointer: fine) { .style-tile:hover .st-art svg, .style-tile:hover .st-art .pic img { transform: scale(1.04); } }
+.st-art .pic img { inset: 10%; width: 80%; height: 80%; transition: transform 400ms var(--ease-out); }
+.pt-art .pic img { inset: 7%; width: 86%; height: 86%; }
 @media (max-width: 800px) { .styles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Guía de tamaños */
@@ -639,6 +641,10 @@ button.nav-top { background: none; border: 0; margin: 0; font-family: inherit; c
 .card-art .pic img, .sz-art .pic img, .mega-feat .pic img { inset: 9%; width: 82%; height: 82%; }
 .pic > svg { display: none; }
 .pic.nopic img { display: none; }
+.pic.cut img { mix-blend-mode: normal; }
+.acc-hello-art, .acc-login-ill, .acc-empty-art { position: relative; aspect-ratio: 1; }
+.pb-art .pic { position: relative; display: block; width: 70px; height: 70px; flex: none; background: #fff; border-radius: 8px; overflow: hidden; }
+.pb-art .pic img { inset: 6%; width: 88%; height: 88%; }
 .pic.nopic > svg { display: block; }
 .card .dots, .card .badge { z-index: 2; }
 .card-art:has(.pic:not(.nopic)) .dots { background: rgb(255 255 255 / .82); width: max-content; margin: 0 auto; padding: 5px 9px; border-radius: 999px; }
@@ -650,3 +656,13 @@ button.nav-top { background: none; border: 0; margin: 0; font-family: inherit; c
 .pic.nopic > svg.ini-ov { display: none; }
 .gal-art > svg.ini-ov { position: absolute; inset: 4%; width: 92%; height: 92%; overflow: visible; }
 .gal-art .ini-ov .ini-box { stroke: currentColor; stroke-opacity: .7; }
+
+/* Compra rápida en las tarjetas */
+.card-buy { display: flex; gap: 8px; margin-top: 12px; position: relative; z-index: 2; }
+.card-buy .btn { flex: 1; min-width: 0; justify-content: center; text-align: center; }
+.card-body .card-foot { margin-top: auto; padding-top: 6px; }
+@media (max-width: 640px) {
+  .card-buy { flex-direction: column; gap: 6px; }
+  .card-buy .btn { width: 100%; padding-inline: 8px; }
+  .card-title { overflow-wrap: normal; hyphens: auto; -webkit-hyphens: auto; font-size: .78rem; }
+}

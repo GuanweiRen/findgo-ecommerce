@@ -73,7 +73,7 @@
       short: "Portátil de hasta 16\" y acabado en cuero.", colors: ["negro", "grafito", "azul", "cuero"], initials: false,
       desc: "Maletín para portátil de hasta 16 pulgadas con compartimento para el cargador y encaje en el asa de la maleta." },
     { id: "kids", cat: "bolsas", name: "FindGo Kids", price: 179, kind: "kids", size: "pequeno", func: "infantil", trip: "familia",
-      short: "Maleta infantil que se localiza y se monta.", colors: ["coral", "salvia", "azul", "hielo"], initials: false, litres: "18 L",
+      short: "Maleta infantil que se localiza y se monta.", colors: ["coral", "salvia", "azul"], initials: false, litres: "18 L",
       desc: "Maleta pequeña para los más viajeros, con módulo localizador. Se puede montar y se lleva de la mano." },
 
     // PERSONALIZACION
@@ -139,20 +139,24 @@
     { cat: "bolsas", feat: "mochila-day", cols: [
       { t: "Por tamaño", links: [["Pequeño", "catalogo.html?cat=bolsas&size=pequeno"], ["Mediano", "catalogo.html?cat=bolsas&size=mediano"]] },
       { t: "Por función", links: [["Mochilas", "catalogo.html?cat=bolsas&func=mochila"], ["Bolsas", "catalogo.html?cat=bolsas&func=bolsa"], ["Trabajo", "catalogo.html?cat=bolsas&func=trabajo"], ["Infantil", "catalogo.html?cat=bolsas&func=infantil"]] },
-      { t: "Por tipo de viaje", links: [["Escapada", "catalogo.html?cat=bolsas&trip=escapada"], ["Negocios", "catalogo.html?cat=bolsas&trip=negocios"], ["Familia", "catalogo.html?cat=bolsas&trip=familia"]] }
+      { t: "Por tipo de viaje", links: [["Escapada", "catalogo.html?cat=bolsas&trip=escapada"], ["Negocios", "catalogo.html?cat=bolsas&trip=negocios"], ["Familia", "catalogo.html?cat=bolsas&trip=familia"]] },
+      { t: "Ver todo", links: [["Todas las bolsas", "catalogo.html?cat=bolsas"]] }
     ]},
     { cat: "personalizacion", feat: "p-iniciales", cols: [
       { t: "Personaliza", links: [["Iniciales grabadas", "producto.html?id=p-iniciales"], ["Asas y ruedas de color", "producto.html?id=p-asas"], ["Funda con tu diseño", "producto.html?id=p-funda-diseno"], ["Etiqueta de cuero", "producto.html?id=p-etiqueta"]] },
       { t: "Ver todo", links: [["Toda la personalización", "catalogo.html?cat=personalizacion"]] }
     ]},
     { cat: "accesorios", feat: "bateria", cols: [
-      { t: "Energía", links: [["Batería extra", "producto.html?id=bateria"], ["Cargador USB-C", "producto.html?id=cargador"]] },
-      { t: "Protección", links: [["Fundas", "producto.html?id=funda"], ["Candado TSA", "producto.html?id=candado"], ["Correa", "producto.html?id=correa"]] },
-      { t: "Organiza", links: [["Tag localizador", "producto.html?id=tag"], ["Organizadores", "producto.html?id=organizadores"], ["Báscula", "producto.html?id=bascula"]] }
+      { t: "Energía", links: [["Batería extra", "producto.html?id=bateria"], ["Cargador USB-C", "producto.html?id=cargador"], ["Adaptador universal", "producto.html?id=adaptador"]] },
+      { t: "Protección", links: [["Fundas", "producto.html?id=funda"], ["Candado TSA", "producto.html?id=candado"], ["Correa", "producto.html?id=correa"], ["Kit de ruedas", "producto.html?id=kit-ruedas"]] },
+      { t: "Organiza", links: [["Tag localizador", "producto.html?id=tag"], ["Organizadores", "producto.html?id=organizadores"], ["Neceser", "producto.html?id=neceser"], ["Funda para portátil", "producto.html?id=laptop"]] },
+      { t: "Viaje cómodo", links: [["Almohada de viaje", "producto.html?id=almohada"], ["Báscula", "producto.html?id=bascula"]] },
+      { t: "Ver todo", links: [["Todos los accesorios", "catalogo.html?cat=accesorios"]] }
     ]},
     { cat: "servicios", feat: "premium", cols: [
       { t: "Para ti", links: [["Garantía ampliada", "producto.html?id=garantia"], ["FindGo Premium", "producto.html?id=premium"], ["Reparación exprés", "producto.html?id=reparacion"]] },
-      { t: "Para empresas", links: [["FindGo para empresas (B2B)", "empresas.html"], ["Devoluciones y garantía", "devoluciones.html"]] }
+      { t: "Para empresas", links: [["FindGo para empresas (B2B)", "empresas.html"], ["Devoluciones y garantía", "devoluciones.html"]] },
+      { t: "Ver todo", links: [["Todos los servicios", "catalogo.html?cat=servicios"]] }
     ]}
   ];
 
@@ -294,13 +298,15 @@
     "p-funda-diseno": ["img/productos/p-funda-diseno-1.jpg"],
     "p-etiqueta": ["img/productos/p-etiqueta-1.jpg"],
     "premium": ["img/productos/premium-1.jpg"],
-    "reparacion": ["img/productos/reparacion-1.jpg"]
+    "reparacion": ["img/productos/reparacion-1.jpg"],
+    "garantia": ["img/productos/cabin-4.jpg"],
+    "empresas": ["img/productos/pack-familia-1.jpg"]
   };
 
   /* Color que aparece en la foto principal de cada producto */
   var PHOTO_COLOR = { cabin: "grafito", medium: "azul", large: "negro", lite: "arena", "cabin-limited": "bosque", "pack-viaje": "azul", "pack-familia": "grafito",
     "mochila-day": "salvia", weekender: "azul", underseat: "arena", maletin: "cuero", kids: "coral", correa: "coral",
-    neceser: "grafito", laptop: "negro", almohada: "grafito", "p-asas": "coral" };
+    neceser: "grafito", laptop: "negro", almohada: "grafito", "p-asas": "coral", premium: "grafito" };
 
   /* Fotos de cada producto en los demás colores (recoloreadas a partir de la foto real) */
   var COLOR_PHOTOS = {
@@ -315,7 +321,12 @@
     "pack-familia": { arena: ["img/productos/pack-familia-1-arena.jpg", "img/productos/pack-familia-2-arena.jpg"], azul: ["img/productos/pack-familia-1-azul.jpg", "img/productos/pack-familia-2-azul.jpg"], coral: ["img/productos/pack-familia-1-coral.jpg", "img/productos/pack-familia-2-coral.jpg"], hielo: ["img/productos/pack-familia-1-hielo.jpg", "img/productos/pack-familia-2-hielo.jpg"], negro: ["img/productos/pack-familia-1-negro.jpg", "img/productos/pack-familia-2-negro.jpg"], rojo: ["img/productos/pack-familia-1-rojo.jpg", "img/productos/pack-familia-2-rojo.jpg"], salvia: ["img/productos/pack-familia-1-salvia.jpg", "img/productos/pack-familia-2-salvia.jpg"] },
     "pack-viaje": { arena: ["img/productos/pack-viaje-1-arena.jpg", "img/productos/pack-viaje-2-arena.jpg"], coral: ["img/productos/pack-viaje-1-coral.jpg", "img/productos/pack-viaje-2-coral.jpg"], grafito: ["img/productos/pack-viaje-1-grafito.jpg", "img/productos/pack-viaje-2-grafito.jpg"], hielo: ["img/productos/pack-viaje-1-hielo.jpg", "img/productos/pack-viaje-2-hielo.jpg"], negro: ["img/productos/pack-viaje-1-negro.jpg", "img/productos/pack-viaje-2-negro.jpg"], rojo: ["img/productos/pack-viaje-1-rojo.jpg", "img/productos/pack-viaje-2-rojo.jpg"], salvia: ["img/productos/pack-viaje-1-salvia.jpg", "img/productos/pack-viaje-2-salvia.jpg"] },
     "underseat": { azul: ["img/productos/underseat-1-azul.jpg", "img/productos/underseat-2-azul.jpg"], coral: ["img/productos/underseat-1-coral.jpg", "img/productos/underseat-2-coral.jpg"], grafito: ["img/productos/underseat-1-grafito.jpg", "img/productos/underseat-2-grafito.jpg"], hielo: ["img/productos/underseat-1-hielo.jpg", "img/productos/underseat-2-hielo.jpg"], negro: ["img/productos/underseat-1-negro.jpg", "img/productos/underseat-2-negro.jpg"], salvia: ["img/productos/underseat-1-salvia.jpg", "img/productos/underseat-2-salvia.jpg"] },
-    "weekender": { arena: ["img/productos/weekender-1-arena.jpg", "img/productos/weekender-2-arena.jpg"], coral: ["img/productos/weekender-1-coral.jpg", "img/productos/weekender-2-coral.jpg"], grafito: ["img/productos/weekender-1-grafito.jpg", "img/productos/weekender-2-grafito.jpg"], hielo: ["img/productos/weekender-1-hielo.jpg", "img/productos/weekender-2-hielo.jpg"], negro: ["img/productos/weekender-1-negro.jpg", "img/productos/weekender-2-negro.jpg"], salvia: ["img/productos/weekender-1-salvia.jpg", "img/productos/weekender-2-salvia.jpg"] }
+    "weekender": { arena: ["img/productos/weekender-1-arena.jpg", "img/productos/weekender-2-arena.jpg"], coral: ["img/productos/weekender-1-coral.jpg", "img/productos/weekender-2-coral.jpg"], grafito: ["img/productos/weekender-1-grafito.jpg", "img/productos/weekender-2-grafito.jpg"], hielo: ["img/productos/weekender-1-hielo.jpg", "img/productos/weekender-2-hielo.jpg"], negro: ["img/productos/weekender-1-negro.jpg", "img/productos/weekender-2-negro.jpg"], salvia: ["img/productos/weekender-1-salvia.jpg", "img/productos/weekender-2-salvia.jpg"] },
+    "neceser": { azul: ["img/productos/neceser-1-azul.jpg"], salvia: ["img/productos/neceser-1-salvia.jpg"], coral: ["img/productos/neceser-1-coral.jpg"] },
+    "almohada": { azul: ["img/productos/almohada-1-azul.jpg"], salvia: ["img/productos/almohada-1-salvia.jpg"], coral: ["img/productos/almohada-1-coral.jpg"] },
+    "laptop": { grafito: ["img/productos/laptop-1-grafito.jpg"], azul: ["img/productos/laptop-1-azul.jpg"], arena: ["img/productos/laptop-1-arena.jpg"] },
+    "p-asas": { negro: ["img/productos/p-asas-1-negro.jpg"], rojo: ["img/productos/p-asas-1-rojo.jpg"], azul: ["img/productos/p-asas-1-azul.jpg"], grafito: ["img/productos/p-asas-1-grafito.jpg"], arena: ["img/productos/p-asas-1-arena.jpg"], salvia: ["img/productos/p-asas-1-salvia.jpg"], hielo: ["img/productos/p-asas-1-hielo.jpg"], cuero: ["img/productos/p-asas-1-cuero.jpg"] },
+    "premium": { negro: ["img/productos/premium-1-negro.jpg"], rojo: ["img/productos/premium-1-rojo.jpg"], azul: ["img/productos/premium-1-azul.jpg"], arena: ["img/productos/premium-1-arena.jpg"], salvia: ["img/productos/premium-1-salvia.jpg"], hielo: ["img/productos/premium-1-hielo.jpg"], coral: ["img/productos/premium-1-coral.jpg"], bosque: ["img/productos/premium-1-bosque.jpg"] }
   };
 
   FG.PHOTOS = PHOTOS; FG.PHOTO_COLOR = PHOTO_COLOR; FG.COLOR_PHOTOS = COLOR_PHOTOS;

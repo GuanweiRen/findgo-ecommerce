@@ -122,7 +122,10 @@
   /* Zona grabable de la foto frontal de cada maleta, en fracciones de la imagen: x, y, ancho, alto (bajo el logo y la cámara) */
   FG.INI_ZONE = { cabin: [.29, .45, .40, .39], medium: [.26, .42, .43, .40], large: [.26, .42, .44, .41], lite: [.28, .44, .41, .38], "cabin-limited": [.30, .47, .39, .36] };
   /* Iniciales grabadas sobre la foto real del color elegido: {src, svg} o null si no hay foto de ese color */
+  /* Productos sin foto grabable propia que muestran las iniciales sobre la foto de otra maleta: id -> [maleta, color] */
+  FG.INI_BASE = { "p-iniciales": ["cabin", "azul"] };
   FG.iniPhoto = function (p, color, ini, font, fx) {
+    var b = FG.INI_BASE[p.id]; if (b) { p = FG.product(b[0]); color = b[1]; }
     var zf = FG.INI_ZONE[p.id], src = zf && ini ? FG.colorPhotos(p, color)[0] : "";
     if (!src) return null;
     var F = FG.FONTS[font] || FG.FONTS.clasica, f = FG.textFx(fx), z = zf.map(function (v) { return Math.round(v * 2000) / 10; });
@@ -132,8 +135,15 @@
   };
   FG.productPic = function (p, color, ini, font, fx) {
     var ip = ini ? FG.iniPhoto(p, color, ini, font, fx) : null;
-    var src = ip ? ip.src : !ini ? FG.colorPhotos(p, color)[0] || "" : "", art = FG.productArt(p, color, ini, font, fx);
+    var src = ip ? ip.src : FG.colorPhotos(p, color)[0] || FG.photoFor(p), art = FG.productArt(p, color, ini, font, fx);
     if (!src) return art;
     return '<span class="pic"><img src="' + src + '" alt="' + FG.esc(p.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nopic\')">' + art + (ip ? ip.svg : "") + '</span>';
+  };
+  /* Recorte con fondo transparente de una foto real (img/escenas), para fondos de color */
+  FG.cutSrc = function (src) { return src.replace("img/productos/", "img/escenas/").replace(/\.jpg$/, ".webp"); };
+  FG.scenePic = function (p, color, ini) {
+    var ip = ini ? FG.iniPhoto(p, color, ini) : null, src = ip ? ip.src : FG.colorPhotos(p, color)[0] || FG.photoFor(p);
+    if (!src) return FG.productArt(p, color, ini);
+    return '<span class="pic cut"><img src="' + FG.cutSrc(src) + '" alt="" decoding="async">' + (ip ? ip.svg : "") + '</span>';
   };
 })();

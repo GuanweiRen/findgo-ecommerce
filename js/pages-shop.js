@@ -4,11 +4,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
 
   /* ================= INICIO ================= */
+  /* Foto real recortada (fondo transparente) colocada dentro de una escena SVG */
+  function photoIn(src, x, y, w, h) { return '<image href="' + src + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + (h || w) + '" preserveAspectRatio="xMidYMax meet"/>'; }
   function nest(artSvg, x, y, w) { return artSvg.replace('<svg viewBox="0 0 200 200"', '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" viewBox="0 0 200 200"'); }
 
   function home() {
     document.querySelectorAll("[data-art]").forEach(function (el) {
-      var p = FG.product(el.dataset.art); el.innerHTML = FG.art(p.kind, el.dataset.color, { scale: p.scale, initials: el.dataset.ini });
+      var p = FG.product(el.dataset.art); el.innerHTML = FG.scenePic(p, el.dataset.color, el.dataset.ini);
     });
 
     /* Portada: la idea principal en diapositivas */
@@ -18,7 +20,7 @@
     $("#pitch-art").innerHTML = svgOpen("La maleta FindGo sigue a su dueño y aparece localizada en el mapa") + GRID +
       '<path class="pitch-trail" d="M150 360 C230 360 270 170 430 150" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>' +
       '<circle cx="430" cy="140" r="34" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="430" cy="140" r="7" fill="#fff"/>' + T(430, 200, "TÚ", 'font-size="14" text-anchor="middle"') +
-      '<g class="pitch-bag">' + nest(FG.art("suitcase", "coral", { scale: .8 }), 20, 190, 250) + '</g>' +
+      '<g class="pitch-bag">' + photoIn("img/escenas/cabin-1-coral.webp", 20, 190, 250) + '</g>' +
       '<circle cx="145" cy="176" r="14" fill="#8fb0ff" class="pulse"/><circle cx="145" cy="176" r="8" fill="#151d5c" stroke="#fff" stroke-width="3"/>' +
       '<rect x="166" y="150" width="148" height="36" fill="#fff"/><text x="180" y="173" font-family="Archivo,sans-serif" font-size="13" font-weight="800" letter-spacing="1.5" fill="#151d5c">CINTA 4 · T2</text></svg>';
     $("#pitch-art-2").innerHTML = svgOpen("La maleta sigue a la persona a 1,5 metros") + GRID +
@@ -26,7 +28,7 @@
       '<path class="pitch-trail" d="M270 330 H420" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>' +
       '<path d="M270 350V362M420 350V362M270 356H420" stroke="#fff" stroke-width="1.5"/>' + T(345, 384, "1,5 M", 'font-size="14" text-anchor="middle"') +
       '<g class="pitch-walk"><circle cx="450" cy="150" r="22" fill="#fff"/><path d="M450 176 V290 M450 290 L424 400 M450 290 L478 400 M450 200 L420 262 M450 200 L482 258" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none"/></g>' +
-      '<g class="pitch-bag">' + nest(FG.art("suitcase", "salvia", { scale: .8 }), 60, 170, 250) + '</g></svg>';
+      '<g class="pitch-bag">' + photoIn("img/escenas/cabin-1-salvia.webp", 60, 170, 250) + '</g></svg>';
     $("#pitch-art-3").innerHTML = svgOpen("Mapa del aeropuerto con la maleta localizada") + GRID +
       '<path d="M0 400L150 300L270 290L520 120" fill="none" stroke="#fff" stroke-width="2.5"/>' +
       '<rect x="60" y="60" width="150" height="90" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".4"/>' + T(76, 112, "TERMINAL 2", 'font-size="12"') +
@@ -34,7 +36,7 @@
       '<circle cx="270" cy="290" r="22" fill="#9fe3d6" class="pulse"/><path d="M270 296c-16-18-24-30-24-42a24 24 0 0 1 48 0c0 12-8 24-24 42z" fill="#fff"/><circle cx="270" cy="254" r="9" fill="#0f3d3a"/>' +
       '<rect x="296" y="196" width="168" height="40" fill="#fff"/><text x="312" y="222" font-family="Archivo,sans-serif" font-size="14" font-weight="800" letter-spacing="1.5" fill="#0f3d3a">CINTA 4 · AHORA</text></svg>';
     $("#pitch-art-4").innerHTML = svgOpen("Batería extraíble de 98 Wh que viaja en cabina") + GRID +
-      '<g class="pitch-bag">' + nest(FG.art("battery", "azul"), 110, 40, 300) + '</g>' +
+      '<g class="pitch-bag">' + photoIn("img/escenas/bateria-1.webp", 110, 40, 300) + '</g>' +
       T(260, 380, "98 Wh", 'font-size="58" text-anchor="middle" style="font-stretch:125%"') + T(260, 420, "SE SACA CON UN CLIC · VA EN CABINA", 'font-size="13" text-anchor="middle" fill-opacity=".85"') + '</svg>';
 
     (function pitchSlider() {
@@ -70,7 +72,7 @@
     /* Mosaico principal: el bloque grande cambia solo de modelo y color */
     var items = [["cabin", "coral"], ["medium", "arena"], ["large", "salvia"]];
     var box = $("#hero-slides"), pauseBtn = $("#car-pause");
-    box.innerHTML = items.map(function (it, i) { var p = FG.product(it[0]); return '<div class="sl' + (i ? "" : " on") + '" role="img" aria-label="' + esc(p.name) + ", " + FG.colorName(it[1]) + '">' + FG.art(p.kind, it[1], { scale: p.scale }) + '</div>'; }).join("");
+    box.innerHTML = items.map(function (it, i) { var p = FG.product(it[0]); return '<div class="sl' + (i ? "" : " on") + '" role="img" aria-label="' + esc(p.name) + ", " + FG.colorName(it[1]) + '">' + FG.scenePic(p, it[1]) + '</div>'; }).join("");
     var idx = 0, timer = null, userPaused = false, hover = false, touching = false, DELAY = 4500;
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, tile = $(".tile-xl");
     function show(n) { idx = (n + items.length) % items.length; [].forEach.call(box.children, function (s, k) { s.classList.toggle("on", k === idx); }); }
@@ -96,27 +98,26 @@
 
     /* Estilos favoritos */
     var tiles = [["maletas", "cabin", "azul", "#d9e1e8"], ["equipaje", "pack-viaje", "salvia", "#e6dde0"], ["personalizacion", "p-iniciales", "coral", "#dde1ea"], ["accesorios", "bateria", "azul", "#e3e5df"]];
-    $("#styles").innerHTML = tiles.map(function (t) { var p = FG.product(t[1]); return '<a class="style-tile" href="catalogo.html?cat=' + t[0] + '"><div class="st-art" style="background:' + t[3] + '">' + FG.art(p.kind, t[2], { scale: p.scale, initials: "AB" }) + '</div><span>' + FG.CATS[t[0]].name + '</span></a>'; }).join("");
+    $("#styles").innerHTML = tiles.map(function (t) { var p = FG.product(t[1]); return '<a class="style-tile" href="catalogo.html?cat=' + t[0] + '"><div class="st-art" style="background:' + t[3] + '">' + FG.productPic(p, t[2]) + '</div><span>' + FG.CATS[t[0]].name + '</span></a>'; }).join("");
 
     /* Guía de tamaños */
     var MAP = { corto: "cabin", semana: "medium", largo: "large" }, order = ["cabin", "medium", "large", "lite"];
     function sizes(d) {
       $("#sizes").innerHTML = order.map(function (id) {
         var p = FG.product(id), rec = MAP[d] === id;
-        return '<article class="size' + (rec ? " rec" : "") + '"><span class="rec-tag">Recomendada para ti</span><div class="sz-art">' + FG.productArt(p) + '</div><h3>' + esc(FG.lineName(p)) + '</h3><dl><div><dt>Medidas</dt><dd>' + p.dims + '</dd></div><div><dt>Capacidad</dt><dd>' + p.litres + '</dd></div><div><dt>Peso</dt><dd>' + p.weight + '</dd></div><div><dt>Follow Me</dt><dd>' + (p.followMe ? "Sí" : "No") + '</dd></div></dl><p class="muted small" style="margin:6px 0 4px">' + esc(p.who) + '</p><div class="price">' + FG.eur(p.price) + '</div><a class="btn ' + (rec ? "btn-primary" : "") + ' btn-sm" href="producto.html?id=' + id + '">Ver ' + esc(FG.lineName(p)) + '</a></article>';
+        return '<article class="size' + (rec ? " rec" : "") + '"><span class="rec-tag">Recomendada para ti</span><div class="sz-art">' + FG.productPic(p) + '</div><h3>' + esc(FG.lineName(p)) + '</h3><dl><div><dt>Medidas</dt><dd>' + p.dims + '</dd></div><div><dt>Capacidad</dt><dd>' + p.litres + '</dd></div><div><dt>Peso</dt><dd>' + p.weight + '</dd></div><div><dt>Follow Me</dt><dd>' + (p.followMe ? "Sí" : "No") + '</dd></div></dl><p class="muted small" style="margin:6px 0 4px">' + esc(p.who) + '</p><div class="price">' + FG.eur(p.price) + '</div><a class="btn ' + (rec ? "btn-primary" : "") + ' btn-sm" href="producto.html?id=' + id + '">Ver ' + esc(FG.lineName(p)) + '</a></article>';
       }).join("");
     }
     sizes("corto");
     $("#trip-seg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; [].forEach.call($("#trip-seg").children, function (x) { x.setAttribute("aria-checked", x === b); }); sizes(b.dataset.d); });
 
     /* Bloques "shop the look" */
-    var cab = FG.art("suitcase", "coral", { scale: .8 });
-    $("#art-follow").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="La maleta sigue a la persona" style="color:var(--ink)"><path d="M70 470 C150 470 170 230 400 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="400" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="400" cy="190" r="6" fill="currentColor"/><text x="384" y="244" font-family="Archivo,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="currentColor">TÚ</text><text x="196" y="340" font-family="Archivo,sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="currentColor" transform="rotate(-28 196 340)">1,5 M</text>' + nest(cab, 20, 290, 260) + '</svg>';
+    $("#art-follow").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="La maleta sigue a la persona" style="color:var(--ink)"><path d="M70 470 C150 470 170 230 400 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="400" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="400" cy="190" r="6" fill="currentColor"/><text x="384" y="244" font-family="Archivo,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="currentColor">TÚ</text><text x="196" y="340" font-family="Archivo,sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="currentColor" transform="rotate(-28 196 340)">1,5 M</text>' + photoIn("img/escenas/cabin-1-coral.webp", 20, 290, 260) + '</svg>';
     $("#art-map").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="Mapa con la ubicación de la maleta" style="color:var(--ink)"><g stroke="currentColor" stroke-opacity=".18" stroke-width="1" fill="none"><path d="M0 90H480M0 190H480M0 290H480M0 390H480M0 490H480M70 0V560M170 0V560M270 0V560M370 0V560"/></g><path d="M0 470L170 360L290 330L480 190" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="290" cy="330" r="14" fill="currentColor" class="pulse"/><circle cx="290" cy="330" r="8" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><rect x="310" y="262" width="150" height="40" fill="currentColor"/><text x="324" y="287" font-family="Archivo,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="var(--bg)">CINTA 4 · T2</text></svg>';
-    $("#art-bat").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="Batería de 98 Wh" style="color:var(--ink)">' + nest(FG.art("battery", "azul"), 70, 110, 340) + '<text x="240" y="470" text-anchor="middle" font-family="Archivo,sans-serif" font-size="54" font-weight="800" fill="currentColor" style="font-stretch:125%">98 Wh</text></svg>';
+    $("#art-bat").innerHTML = '<svg viewBox="0 0 480 560" role="img" aria-label="Batería de 98 Wh" style="color:var(--ink)">' + photoIn("img/escenas/bateria-1.webp", 70, 110, 340) + '<text x="240" y="470" text-anchor="middle" font-family="Archivo,sans-serif" font-size="54" font-weight="800" fill="currentColor" style="font-stretch:125%">98 Wh</text></svg>';
 
     /* Personalización */
-    $("#pers").innerHTML = [["p-iniciales", "Iniciales grabadas"], ["p-asas", "Asas y ruedas de color"], ["p-funda-diseno", "Funda con tu diseño"]].map(function (r) { var p = FG.product(r[0]); return '<a class="pers-tile" href="producto.html?id=' + r[0] + '"><div class="pt-art">' + FG.productArt(p, p.colors ? "coral" : null, "AB") + '</div><strong>' + r[1] + '</strong><span>Desde ' + FG.eur(p.price) + '</span></a>'; }).join("");
+    $("#pers").innerHTML = [["p-iniciales", "Iniciales grabadas"], ["p-asas", "Asas y ruedas de color"], ["p-funda-diseno", "Funda con tu diseño"]].map(function (r) { var p = FG.product(r[0]); return '<a class="pers-tile" href="producto.html?id=' + r[0] + '"><div class="pt-art">' + FG.productPic(p, p.colors ? "coral" : null) + '</div><strong>' + r[1] + '</strong><span>Desde ' + FG.eur(p.price) + '</span></a>'; }).join("");
 
     var yes = '<span class="tick">✓</span>', no = '<span class="no">—</span>';
     var rows = [["Precio", function (p) { return "<strong>" + FG.eur(p.price) + "</strong>"; }], ["Medidas", function (p) { return p.dims; }], ["Capacidad", function (p) { return p.litres; }], ["Peso", function (p) { return p.weight; }], ["Follow Me", function (p) { return p.followMe ? yes : no; }], ["Localización en tiempo real", function () { return yes; }], ["Batería extraíble", function (p) { return p.followMe ? yes : no; }], ["Iniciales grabadas", function () { return yes; }], ["Ideal para", function (p) { return esc(p.who); }]];
@@ -177,7 +178,6 @@
 
   var PR = { "0-50": [0, 50, "Hasta 50 €"], "50-200": [50, 200, "De 50 a 200 €"], "200-400": [200, 400, "De 200 a 400 €"], "400+": [400, 1e9, "Más de 400 €"] };
 
-  var COLOR_CARDS = { cabin: 1, medium: 1 };  // en Maletas, una tarjeta por color
   function catalog() {
     var ALL = !!document.body.dataset.all, PAGE = ALL ? "todos.html" : "catalogo.html";
     var q = new URLSearchParams(location.search), st = { cat: q.get("cat") || "", size: q.get("size") || "", func: q.get("func") || "", trip: q.get("trip") || "", color: "", pmin: q.get("pmin") || "", pmax: q.get("pmax") || "", fm: q.get("fm") || "", q: q.get("q") || "", sort: q.get("sort") || "" };
@@ -245,7 +245,8 @@
       $("#cat-desc").textContent = ALL ? "Toda la tienda, de los más vendidos a los menos vendidos." : st.cat ? FG.CATS[st.cat].desc : "Todo lo que necesitas para viajar con FindGo.";
       // En Maletas la Cabin y la Medium salen una vez por cada color
       var cardList = [];
-      list.forEach(function (p) { if (st.cat === "maletas" && !st.q && COLOR_CARDS[p.id] && p.colors) p.colors.forEach(function (c) { cardList.push(FG.card(p, { color: c })); }); else cardList.push(FG.card(p)); });
+      // Una tarjeta por modelo, en un solo color; los puntos indican los demás colores
+      list.forEach(function (p) { cardList.push(FG.card(p)); });
       $("#count").textContent = cardList.length + (cardList.length === 1 ? " producto" : " productos");
       $("#sort").value = st.sort;
       var n = active().length, fb = $("#f-badge"); fb.hidden = !n; fb.textContent = n;
@@ -259,7 +260,7 @@
         ? '<div class="empty" style="grid-column:1/-1"><h3>No encontramos «' + esc(st.q) + '»</h3><p>Prueba con ' + FG.SEARCH_SUGG.map(function (x) { return '<a class="link-u" href="catalogo.html?q=' + encodeURIComponent(x) + '">' + esc(x) + '</a>'; }).join(", ") + '.</p><a class="btn btn-primary" href="catalogo.html">Ver todo el catálogo</a></div>'
         : '<div class="empty" style="grid-column:1/-1"><h3>No hay productos con esos filtros</h3><p>Prueba a quitar alguno.</p><button class="btn btn-primary" data-clear="all">Limpiar filtros</button></div>';
       var pb = $("#promo");
-      pb.innerHTML = list.length && st.cat !== "personalizacion" && !st.q ? '<div class="promo-bar"><div class="pb-art" aria-hidden="true">' + FG.art("tag", "cuero", { initials: "AB" }) + FG.art("engrave", "azul", { initials: "AMG" }) + '</div><div class="pb-text"><strong>Hazla tuya</strong><p>Iniciales grabadas, asas de color y fundas con tu diseño.</p></div><a class="btn btn-sm" href="catalogo.html?cat=personalizacion">Ver personalización</a></div>' : "";
+      pb.innerHTML = list.length && st.cat !== "personalizacion" && !st.q ? '<div class="promo-bar"><div class="pb-art" aria-hidden="true">' + FG.productPic(FG.product("p-etiqueta")) + FG.productPic(FG.product("p-iniciales")) + '</div><div class="pb-text"><strong>Hazla tuya</strong><p>Iniciales grabadas, asas de color y fundas con tu diseño.</p></div><a class="btn btn-sm" href="catalogo.html?cat=personalizacion">Ver personalización</a></div>' : "";
       var fa = $("#f-apply"); if (fa) fa.textContent = "Ver " + cards.length + (cards.length === 1 ? " resultado" : " resultados");
       if (!drawGrid.first) $("#grid").querySelectorAll(".card").forEach(function (c, i) { c.classList.add("rise"); c.style.animationDelay = Math.min(i, 8) * 40 + "ms"; });
       drawGrid.first = 1;
@@ -322,25 +323,31 @@
     var hasViews = !!p.followMe || p.id === "lite";
     var views = !hasViews ? [["Frontal", "front"]] : p.id === "lite" ? [["Frontal", "front"], ["App", "app"], ["Tamaños", "size"]] : [["Frontal", "front"], ["Batería", "bat"], ["App", "app"], ["Tamaños", "size"]];
     var photos = FG.photosFor(p), photo = photos[0];
-    var baseViews = views, frontIx = 0, ip = null;
-    /* Con el color de la foto, las fotos van primero; con otro color, primero la vista previa en ese color */
+    var baseViews = views, frontIx = 0, ip = null, hasOwn = true;
+    /* Vistas extra de las maletas, también con fotos reales */
+    var EXTRA = { bat: ["bateria", "Batería de 98 Wh: se extrae con un clic y viaja contigo en cabina."], app: ["premium", "Sigue tu maleta en el mapa desde la app, también facturada."], size: ["pack-familia", "Cabin 55 cm · Medium 65 cm · Large 75 cm."] };
+    /* Foto de la vista extra en el color elegido (la batería es igual en todos); sin foto de ese color, la vista no se muestra */
+    function extraSrc(v) { var q = FG.product(EXTRA[v][0]); return (v === "bat" || !s.color ? FG.photoFor(q) : FG.colorPhotos(q, s.color)[0]) || ""; }
+    /* Solo fotos reales: las del color elegido y, con iniciales, la foto con ellas grabadas */
     function buildViews() {
       var own = FG.colorPhotos(p, s.color);
-      photos = own.length ? own : FG.photosFor(p); photo = photos[0];
-      // Con iniciales y foto de ese color, se graban sobre la foto real (y se pueden mover ahí)
-      ip = own.length && s.initials ? FG.iniPhoto(p, s.color, s.initials, s.font, s.fx) : null;
+      hasOwn = !!own.length; photos = hasOwn ? own : FG.photosFor(p); photo = photos[0];
+      ip = s.initials ? FG.iniPhoto(p, s.color, s.initials, s.font, s.fx) : null;
       var ph = photos.map(function (src, i) { return ["Foto " + (i + 1), "photo:" + i]; });
-      views = !photo ? baseViews : ip ? ph.concat(baseViews.filter(function (v) { return v[1] !== "front"; })) : own.length && !s.initials ? ph.concat(baseViews) : baseViews.slice(0, 1).concat(ph, baseViews.slice(1));
-      frontIx = ip ? 0 : views.map(function (v) { return v[1]; }).indexOf("front");
+      views = !photo ? baseViews : ph.concat(baseViews.filter(function (v) { return v[1] !== "front" && (!EXTRA[v[1]] || extraSrc(v[1])); }));
+      frontIx = ip || !photo ? 0 : -1;
     }
+    function img(src, alt, lazy) { return '<img class="gal-photo" src="' + src + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : "") + ' decoding="async" onerror="this.closest(\'.gal-p\').remove()">'; }
     function viewArt(v) {
-      if (v === "photo:0" && ip) return { svg: '<img class="gal-photo" src="' + ip.src + '" alt="' + esc(p.name) + '" decoding="async">' + ip.svg, cap: "Así quedan tus iniciales en " + FG.colorName(s.color).toLowerCase() + "." };
-      if (v.indexOf("photo:") === 0) { var n = +v.slice(6); return { svg: '<img class="gal-photo" src="' + photos[n] + '" alt="' + esc(p.name) + (n ? ", vista " + (n + 1) : "") + '"' + (n ? ' loading="lazy"' : "") + ' decoding="async" onerror="this.closest(\'.gal-p\').remove()">', cap: "" }; }
-      if (v === "front" && photo) return { svg: FG.productArt(p, s.color, s.initials, s.font, s.fx), cap: p.colors || p.initials ? "Vista previa en " + (s.color ? FG.colorName(s.color).toLowerCase() : "tu color") + (p.initials ? ", con tus iniciales" : "") + "." : "" };
-      if (v === "front") return { svg: FG.productArt(p, s.color, s.initials, s.font, s.fx), cap: "" };
-      if (v === "bat") return { svg: FG.art("battery", "azul"), cap: "Batería de 98 Wh: se extrae con un clic y viaja contigo en cabina." };
-      if (v === "app") return { svg: FG.art("app", "azul"), cap: "Sigue tu maleta en el mapa desde la app, también facturada." };
-      return { svg: FG.art("pack3", s.color || "azul"), cap: "Cabin 55 cm · Medium 65 cm · Large 75 cm." };
+      if (v === "photo:0" && ip) return { svg: img(ip.src, p.name) + ip.svg, cap: FG.INI_BASE[p.id] ? "Así quedan tus iniciales grabadas en una Cabin azul noche." : "Así quedan tus iniciales en " + FG.colorName(s.color).toLowerCase() + "." };
+      if (v.indexOf("photo:") === 0) {
+        var n = +v.slice(6), cap = "";
+        if (!n && s.initials) cap = "Foto de ejemplo. Grabaremos «" + s.initials + "» en la tuya.";
+        else if (!n && !hasOwn && s.color) cap = "Foto en " + FG.colorName(FG.PHOTO_COLOR[p.id]).toLowerCase() + ".";
+        return { svg: img(photos[n], p.name + (n ? ", vista " + (n + 1) : ""), n), cap: cap };
+      }
+      if (EXTRA[v]) return { svg: img(extraSrc(v), EXTRA[v][1], 1), cap: EXTRA[v][1] };
+      return { svg: FG.productArt(p, s.color, s.initials, s.font, s.fx), cap: "" };
     }
     var SUIT = ["cabin", "medium", "large", "lite"], isSuit = SUIT.indexOf(p.id) > -1;
     var rStars = p.rating ? "★★★★★".slice(0, Math.round(p.rating)) + '<span class="off">' + "★★★★★".slice(Math.round(p.rating)) + '</span>' : "";
@@ -376,7 +383,7 @@
 
     function render() {
       buildViews();
-      $("#gal").innerHTML = views.map(function (v, i) { var a = viewArt(v[1]); return '<figure class="gal-p' + (v[1].indexOf("photo:") === 0 ? " gal-p-photo" : "") + '" id="gp' + i + '"><div class="gal-art">' + a.svg + '</div>' + (a.cap ? '<figcaption>' + esc(a.cap) + '</figcaption>' : "") + '</figure>'; }).join("") + (views.length > 1 ? '<span class="gal-count" id="gal-count">1 / ' + views.length + '</span>' : "");
+      $("#gal").innerHTML = views.map(function (v, i) { var a = viewArt(v[1]); return '<figure class="gal-p' + (v[1].indexOf("photo:") === 0 || EXTRA[v[1]] ? " gal-p-photo" : "") + '" id="gp' + i + '"><div class="gal-art">' + a.svg + '</div>' + (a.cap ? '<figcaption>' + esc(a.cap) + '</figcaption>' : "") + '</figure>'; }).join("") + (views.length > 1 ? '<span class="gal-count" id="gal-count">1 / ' + views.length + '</span>' : "");
       var u = unit(); $("#price").textContent = FG.eur(u) + (p.monthly ? " / mes" : "");
       $("#mbuy-price").textContent = FG.eur(u * s.qty);
       if (p.colors) { $("#color-name").textContent = FG.colorName(s.color); root.querySelectorAll(".swatch").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.color === s.color); }); }
@@ -461,8 +468,8 @@
         label(); $("#rev-list").insertAdjacentElement("afterend", more);
       }
     }
-    var rel = FG.upsell(4);
-    if (!rel.length) rel = FG.PRODUCTS.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4);
+    var rel = FG.upsell(4, p.id);
+    if (rel.length < 4) rel = rel.concat(FG.PRODUCTS.filter(function (x) { return x.cat === p.cat && x.id !== p.id && !x.href && rel.indexOf(x) < 0; })).slice(0, 4);
     if (rel.length) { $("#related").hidden = false; $("#related-grid").innerHTML = rel.map(FG.card).join(""); }
   }
 
